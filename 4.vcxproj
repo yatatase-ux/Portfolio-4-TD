@@ -149,6 +149,7 @@
     <ClInclude Include="SceneTitle.h" />
     <ClInclude Include="Shape.h" />
     <ClInclude Include="String.h" />
+    <ClInclude Include="WindowSize.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitattributes" />

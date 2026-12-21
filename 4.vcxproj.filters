@@ -78,6 +78,9 @@
     <ClInclude Include="IncludeFiles.h">
       <Filter>Scene\00 - Base &amp; Title</Filter>
     </ClInclude>
+    <ClInclude Include="WindowSize.h">
+      <Filter>System</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitattributes">
