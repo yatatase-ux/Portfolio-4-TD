@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="SceneMainMenu.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SceneTitle.cpp" />
   </ItemGroup>
@@ -145,6 +146,7 @@
     <ClInclude Include="Game.h" />
     <ClInclude Include="IncludeFiles.h" />
     <ClInclude Include="SceneBase.h" />
+    <ClInclude Include="SceneMainMenu.h" />
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SceneTitle.h" />
     <ClInclude Include="WindowSize.h" />

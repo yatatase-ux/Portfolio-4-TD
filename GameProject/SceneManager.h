@@ -13,7 +13,7 @@ class  SceneManager
 
 public:
 	SceneManager(std::unique_ptr<SceneBase> initialState);
-	void ChangeState(std::unique_ptr<SceneBase> newState);
+	void ChangeScene(std::unique_ptr<SceneBase> newState);
 	void Update(float deltaTime);
 	KeyAction& GetKey() { return key; };
 };

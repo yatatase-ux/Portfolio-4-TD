@@ -1,6 +1,7 @@
 #include "SceneTitle.h"
-
 #include "IncludeFiles.h"
+
+#include "SceneMainMenu.h"
 
 SceneTitle::SceneTitle()
 {
@@ -22,12 +23,12 @@ SCENE_ENTER(SceneTitle)
 SCENE_INPUT(SceneTitle)
 {
 	// タイトルシーンでの入力処理
-	if (key->Push(SPACE))
+	if (key->Check(SPACE))
 	{
 		// SPACEキーが押されたときの処理
+		manager->ChangeScene(std::make_unique<SceneMainMenu>());
 	}
 
-	test = key->Check(SPACE); // SPACEキーが押されているかどうかをチェック
 }
 
 SCENE_UPDATE(SceneTitle)

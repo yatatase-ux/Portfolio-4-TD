@@ -19,6 +19,9 @@
     <Filter Include="System\main &amp; Loop">
       <UniqueIdentifier>{3cac35df-cc0f-4207-a9b5-c368e6ef3da7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scene\20 - MainMenu">
+      <UniqueIdentifier>{7364230e-8f0b-4bdc-8eeb-9ddd1fbc263b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SceneManager.cpp">
@@ -32,6 +35,9 @@
     </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>System\main &amp; Loop</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneMainMenu.cpp">
+      <Filter>Scene\20 - MainMenu</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -52,6 +58,9 @@
     </ClInclude>
     <ClInclude Include="WindowSize.h">
       <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneMainMenu.h">
+      <Filter>Scene\20 - MainMenu</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

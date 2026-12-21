@@ -7,7 +7,7 @@ SceneManager::SceneManager(std::unique_ptr<SceneBase> initialState)
 	currentScene->Enter(this);
 }
 
-void SceneManager::ChangeState(std::unique_ptr<SceneBase> newState)
+void SceneManager::ChangeScene(std::unique_ptr<SceneBase> newState)
 {
 	currentScene->Exit(this);
 	currentScene = std::move(newState);
