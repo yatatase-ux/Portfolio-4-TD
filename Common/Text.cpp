@@ -1,4 +1,4 @@
-#include "String.h"
+#include "Text.h"
 #include "DxLib.h"
 #include <cstdarg> // va_listŠÖ˜A
 #include <cstdio>  // vsprintf_s

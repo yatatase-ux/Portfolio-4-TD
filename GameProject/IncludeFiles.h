@@ -4,4 +4,4 @@
 #include "SceneManager.h"
 #include "DxLib.h"
 #include "Shape.h"
-#include "String.h"
+#include "Text.h"
