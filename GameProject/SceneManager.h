@@ -13,8 +13,15 @@ class  SceneManager
 	KeyAction key;
 
 public:
+
 	SceneManager(std::unique_ptr<SceneBase> initialState);
+
+	/// <summary>
+	/// シーン遷移先の予約
+	/// </summary>
+	/// <param name="newState">次のシーン</param>
 	void SaveNextScene(std::unique_ptr<SceneBase> newState);
 	void Update(float deltaTime);
+
 	KeyAction& GetKey() { return key; };
 };
