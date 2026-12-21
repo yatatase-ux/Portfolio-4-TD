@@ -61,3 +61,9 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# ==== DxLib を言語割合の集計から除外する ====
+
+# DxLib をフォルダにまとめている場合
+# （フォルダ名は自分の環境に合わせて変える）
+DxLib/** linguist-vendored

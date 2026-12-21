@@ -17,6 +17,9 @@
     <Filter Include="Scene\10 - Title">
       <UniqueIdentifier>{f0111eff-47a7-400f-a30e-9f60a5fc1103}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Git">
+      <UniqueIdentifier>{0ecde999-2174-40fe-bd54-81890bc46b7c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -48,5 +51,13 @@
     <ClInclude Include="SceneTitle.h">
       <Filter>Scene\10 - Title</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".gitattributes">
+      <Filter>Git</Filter>
+    </None>
+    <None Include=".gitignore">
+      <Filter>Git</Filter>
+    </None>
   </ItemGroup>
 </Project>
