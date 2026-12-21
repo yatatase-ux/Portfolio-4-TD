@@ -18,6 +18,7 @@ public:
 
 	/// <summary>
 	/// シーン遷移先の予約
+	/// その場で切り替えると、実行中のシーンが破棄されて未定義動作になるため
 	/// </summary>
 	/// <param name="newState">次のシーン</param>
 	void SaveNextScene(std::unique_ptr<SceneBase> newState);

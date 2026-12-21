@@ -23,7 +23,7 @@ SCENE_ENTER(SceneTitle)
 SCENE_INPUT(SceneTitle)
 {
 	// タイトルシーンでの入力処理
-	if (key->Check(SPACE))
+	if (key->Push(SPACE))
 	{
 		// SPACEキーが押されたときの処理
 		manager->SaveNextScene(std::make_unique<SceneMainMenu>());
