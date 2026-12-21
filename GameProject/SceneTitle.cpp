@@ -27,7 +27,6 @@ SCENE_INPUT(SceneTitle)
 	{
 		// SPACEƒL[‚ª‰Ÿ‚³‚ê‚½‚Æ‚«‚Ìˆ—
 		manager->SaveNextScene(std::make_unique<SceneMainMenu>());
-		bool check = test;
 	}
 
 }
