@@ -16,9 +16,6 @@
     <Filter Include="Git">
       <UniqueIdentifier>{0ecde999-2174-40fe-bd54-81890bc46b7c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Function">
-      <UniqueIdentifier>{4ac756aa-fdf1-4e96-9ecc-7cc5a850125d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="System\main &amp; Loop">
       <UniqueIdentifier>{3cac35df-cc0f-4207-a9b5-c368e6ef3da7}</UniqueIdentifier>
     </Filter>
@@ -33,12 +30,6 @@
     <ClCompile Include="SceneTitle.cpp">
       <Filter>Scene\10 - Title</Filter>
     </ClCompile>
-    <ClCompile Include="String.cpp">
-      <Filter>Function</Filter>
-    </ClCompile>
-    <ClCompile Include="Shape.cpp">
-      <Filter>Function</Filter>
-    </ClCompile>
     <ClCompile Include="Game.cpp">
       <Filter>System\main &amp; Loop</Filter>
     </ClCompile>
@@ -47,9 +38,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="KeyAction.h">
-      <Filter>System</Filter>
-    </ClInclude>
     <ClInclude Include="SceneBase.h">
       <Filter>Scene\00 - Base &amp; Title</Filter>
     </ClInclude>
@@ -59,20 +47,8 @@
     <ClInclude Include="SceneTitle.h">
       <Filter>Scene\10 - Title</Filter>
     </ClInclude>
-    <ClInclude Include="String.h">
-      <Filter>Function</Filter>
-    </ClInclude>
-    <ClInclude Include="Shape.h">
-      <Filter>Function</Filter>
-    </ClInclude>
     <ClInclude Include="Game.h">
       <Filter>System\main &amp; Loop</Filter>
-    </ClInclude>
-    <ClInclude Include="IntXY.h">
-      <Filter>System</Filter>
-    </ClInclude>
-    <ClInclude Include="FloatXY.h">
-      <Filter>System</Filter>
     </ClInclude>
     <ClInclude Include="IncludeFiles.h">
       <Filter>Scene\00 - Base &amp; Title</Filter>

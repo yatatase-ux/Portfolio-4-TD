@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36915.13 d17.14
+VisualStudioVersion = 17.14.36915.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "4", "GameProject\4.vcxproj", "{4BA19AE4-066F-4023-9E87-7C73FAC19499}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Common", "Common\Common.vcxitems", "{183E5965-228E-4B95-9096-AA8707860736}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,5 +29,9 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5D7003B3-0C10-44A5-AC2D-026E01E1174F}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Common\Common.vcxitems*{183e5965-228e-4b95-9096-aa8707860736}*SharedItemsImports = 9
+		Common\Common.vcxitems*{4ba19ae4-066f-4023-9e87-7c73fac19499}*SharedItemsImports = 4
 	EndGlobalSection
 EndGlobal
