@@ -19,9 +19,6 @@
     <Filter Include="System\main &amp; Loop">
       <UniqueIdentifier>{3cac35df-cc0f-4207-a9b5-c368e6ef3da7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Battle">
-      <UniqueIdentifier>{f083f1ea-77d2-4de9-afaf-d8e15bcb76fe}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SceneManager.cpp">

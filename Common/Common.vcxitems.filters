@@ -7,6 +7,9 @@
     <Filter Include="Dx">
       <UniqueIdentifier>{56aa6650-3eaa-436b-9392-cb624a914827}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Battle">
+      <UniqueIdentifier>{c6989f9f-140b-431a-8ea9-ed8a33230ee4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h">
