@@ -156,6 +156,7 @@
     <ClInclude Include="WindowSize.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\README.md" />
     <None Include=".gitattributes" />
     <None Include=".gitignore" />
   </ItemGroup>

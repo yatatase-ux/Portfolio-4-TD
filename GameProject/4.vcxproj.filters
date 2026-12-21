@@ -1,10 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="ソース ファイル">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
     <Filter Include="Scene">
       <UniqueIdentifier>{7214fa2f-eb6d-4144-9dd7-cb1a32f53a4a}</UniqueIdentifier>
     </Filter>
@@ -25,6 +21,9 @@
     </Filter>
     <Filter Include="System\main &amp; Loop">
       <UniqueIdentifier>{3cac35df-cc0f-4207-a9b5-c368e6ef3da7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Battle">
+      <UniqueIdentifier>{f083f1ea-77d2-4de9-afaf-d8e15bcb76fe}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -87,6 +86,9 @@
       <Filter>Git</Filter>
     </None>
     <None Include=".gitignore">
+      <Filter>Git</Filter>
+    </None>
+    <None Include="..\README.md">
       <Filter>Git</Filter>
     </None>
   </ItemGroup>

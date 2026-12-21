@@ -24,7 +24,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_  HINSTANCE hPrevInstance, 
 	SetGraphMode(WINDOW_WI, WINDOW_HI, 32);
 
 	// ウィンドウのタイトル
-	SetMainWindowText("Gravity Core");
+	SetMainWindowText("TD(仮)");
 
 	// 背景色の設定
 	SetBackgroundColor(128, 128, 128);

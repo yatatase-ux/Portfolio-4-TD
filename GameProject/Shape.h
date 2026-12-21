@@ -12,7 +12,7 @@ class FloatXY;
 /// <param name="color">F</param>
 /// <param name="flag">TRUE:Fill  FALSE:Line</param>
 /// <param name="LineSize">˜gü‚Ì‘¾‚³</param>
-void DrawCentrBox(IntXY pos, IntXY size, unsigned int color, bool flag, int LineSize = 1);
+void DrawCenterBox(IntXY pos, IntXY size, unsigned int color, bool flag, int LineSize = 1);
 
 /// <summary>
 /// ’†S‚ğó‚¯æ‚Á‚ÄBox‚ğ•`‰æ‚·‚éŠÖ”
