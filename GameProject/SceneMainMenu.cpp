@@ -24,7 +24,7 @@ SCENE_INPUT(SceneMainMenu)
 	if (key->Check(SPACE))
 	{
 		// SPACEƒL[‚ª‰Ÿ‚³‚ê‚½‚Æ‚«‚Ìˆ—
-		manager->ChangeScene(std::make_unique<SceneTitle>());
+		manager->SaveNextScene(std::make_unique<SceneTitle>());
 	}
 
 }

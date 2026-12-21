@@ -5,13 +5,12 @@ SceneManager::SceneManager(std::unique_ptr<SceneBase> initialState)
 	:currentScene(std::move(initialState)), isRunning(true), gameTime(0.0f)
 {
 	currentScene->Enter(this);
+	nextScene = nullptr;
 }
 
-void SceneManager::ChangeScene(std::unique_ptr<SceneBase> newState)
+void SceneManager::SaveNextScene(std::unique_ptr<SceneBase> newState)
 {
-	currentScene->Exit(this);
-	currentScene = std::move(newState);
-	currentScene->Enter(this);
+	nextScene = std::move(newState);
 }
 
 void SceneManager::Update(float deltaTime)
@@ -21,4 +20,11 @@ void SceneManager::Update(float deltaTime)
 	currentScene->Input(this, &key);
 	currentScene->Update(this, deltaTime);
 	currentScene->Draw();
+
+	if (nextScene && currentScene != nextScene)
+	{
+		currentScene->Exit(this);
+		currentScene = std::move(nextScene);
+		currentScene->Enter(this);
+	}
 }
