@@ -30,6 +30,12 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h">
       <Filter>Core</Filter>
     </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)BattleField.h">
+      <Filter>Core\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Team.h">
+      <Filter>Core\Battle</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp">
@@ -37,6 +43,12 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp">
       <Filter>Dx</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)BattleField.cpp">
+      <Filter>Core\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp">
+      <Filter>Core\Battle</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

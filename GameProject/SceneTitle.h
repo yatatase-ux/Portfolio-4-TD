@@ -5,7 +5,7 @@
 
 class SceneTitle : public SceneBase
 {
-	// testestesese
+
 public:
 	SceneTitle();
 	~SceneTitle();

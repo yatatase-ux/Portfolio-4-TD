@@ -14,15 +14,19 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)BattleField.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)IntXY.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)KeyAction.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Shape.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Team.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)BattleField.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp" />
   </ItemGroup>
 </Project>
