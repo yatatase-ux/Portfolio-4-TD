@@ -2,7 +2,7 @@
 #include "SceneBase.h"
 
 SceneManager::SceneManager(std::unique_ptr<SceneBase> initialState)
-	:currentScene(std::move(initialState)), isRunning(true), gameTime(0.0f)
+	:currentScene(std::move(initialState)), isRunning(true)
 {
 	currentScene->Enter(this);
 }

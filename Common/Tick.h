@@ -1,1 +1,2 @@
-constexpr int TECK_PER_SECOND = 60;	// 1秒当たりのtick数(≒フレーム数)
+#pragma once
+constexpr int TICK_PER_SECOND = 60;	// 1秒当たりのtick数(≒フレーム数)

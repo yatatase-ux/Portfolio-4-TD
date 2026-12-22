@@ -9,7 +9,6 @@ class  SceneManager
 	std::unique_ptr<SceneBase> currentScene;
 	std::unique_ptr<SceneBase> nextScene;
 	bool isRunning;
-	float gameTime;
 	KeyAction key;
 
 public:

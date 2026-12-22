@@ -2,6 +2,7 @@
 #include "IncludeFiles.h"
 
 #include "SceneTitle.h"
+#include "WindowSize.h"
 
 SceneMainMenu::SceneMainMenu()
 {
@@ -37,7 +38,7 @@ SCENE_UPDATE(SceneMainMenu)
 SCENE_DRAW(SceneMainMenu)
 {
 	// タイトルシーンの描画処理
-	DrawString(100, 100, "MeinMenu Scene", GetColor(255, 255, 255));
+	DrawCenterString(WINDOW_W_HALF, WINDOW_H_HALF, "MainMenu Scene", GetColor(255, 255, 255), 100);
 }
 
 SCENE_EXIT(SceneMainMenu)
