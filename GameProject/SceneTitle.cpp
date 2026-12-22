@@ -6,9 +6,7 @@
 
 SceneTitle::SceneTitle()
 {
-	test = false;
-	testPosI = IntXY(500, 100);
-	testPosF = FloatXY(1000.0f, 500.0f);
+
 }
 
 SceneTitle::~SceneTitle()

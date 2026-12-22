@@ -5,10 +5,6 @@
 
 class SceneTitle : public SceneBase
 {
-	bool test;
-
-	IntXY testPosI;
-	FloatXY testPosF;
 
 public:
 	SceneTitle();
