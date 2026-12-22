@@ -22,7 +22,7 @@ public:
 	/// </summary>
 	/// <param name="newState">Ÿ‚ÌƒV[ƒ“</param>
 	void SaveNextScene(std::unique_ptr<SceneBase> newState);
-	void Update(float deltaTime);
+	void Update();
 
 	KeyAction& GetKey() { return key; };
 };

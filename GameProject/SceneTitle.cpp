@@ -34,6 +34,12 @@ SCENE_INPUT(SceneTitle)
 SCENE_UPDATE(SceneTitle)
 {
 	// タイトルシーンの更新処理
+
+	if(t > 0)
+	{
+		t -= TES;
+		t2++;
+	}
 }
 
 SCENE_DRAW(SceneTitle)
@@ -54,6 +60,9 @@ SCENE_DRAW(SceneTitle)
 	DrawCenterBox(testPosF, FloatXY(100, 100), GetColor(0, 255, 255), TRUE);
 	DrawCenterString(testPosI.x, testPosI.y, "Test", GetColor(255, 255, 255), 30);
 	DrawCenterFormat(testPosI.x, testPosI.y, GetColor(255, 255, 255), 30, "TestFormat");
+
+	DrawCenterFormat(200, 600, GetColor(255, 255, 255), 20, "%f", t);
+	DrawCenterFormat(200, 620, GetColor(255, 255, 255), 20, "%d", t2);
 }
 
 SCENE_EXIT(SceneTitle)

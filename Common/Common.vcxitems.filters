@@ -27,6 +27,7 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h">
       <Filter>Dx</Filter>
     </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp">

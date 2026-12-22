@@ -12,12 +12,11 @@ void SceneManager::SaveNextScene(std::unique_ptr<SceneBase> newState)
 	nextScene = std::move(newState);
 }
 
-void SceneManager::Update(float deltaTime)
+void SceneManager::Update()
 {
-	gameTime += deltaTime;
 
 	currentScene->Input(this, &key);
-	currentScene->Update(this, deltaTime);
+	currentScene->Update(this);
 	currentScene->Draw();
 
 	if (nextScene)

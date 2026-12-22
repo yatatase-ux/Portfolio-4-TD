@@ -10,6 +10,11 @@ class SceneTitle : public SceneBase
 	IntXY testPosI;
 	FloatXY testPosF;
 
+	float t = 1.5f;
+	int t2 = 0;
+
+	const float TES = 1.0f / 60.0f;
+
 public:
 	SceneTitle();
 	~SceneTitle();
