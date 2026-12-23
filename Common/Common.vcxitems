@@ -22,11 +22,17 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Team.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)TowerData.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Unit.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitFactory.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)BattleField.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)UnitFactory.cpp" />
   </ItemGroup>
 </Project>

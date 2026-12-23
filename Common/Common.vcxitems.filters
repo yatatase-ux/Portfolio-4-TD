@@ -10,6 +10,9 @@
     <Filter Include="Core\Battle">
       <UniqueIdentifier>{c6989f9f-140b-431a-8ea9-ed8a33230ee4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Core\Unit">
+      <UniqueIdentifier>{1ba6bb09-11dc-4030-86b3-683320e7acc8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h">
@@ -36,6 +39,18 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Team.h">
       <Filter>Core\Battle</Filter>
     </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)TowerData.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h">
+      <Filter>Core\Unit</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitFactory.h">
+      <Filter>Core\Unit</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Unit.h">
+      <Filter>Dx</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp">
@@ -49,6 +64,12 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp">
       <Filter>Core\Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)UnitFactory.cpp">
+      <Filter>Core\Unit</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp">
+      <Filter>Dx</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
