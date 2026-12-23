@@ -22,6 +22,9 @@
     <Filter Include="Scene\20 - MainMenu">
       <UniqueIdentifier>{7364230e-8f0b-4bdc-8eeb-9ddd1fbc263b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scene\30 - InGame">
+      <UniqueIdentifier>{ccaae399-4a41-464c-83c5-46083d0152ab}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SceneManager.cpp">
@@ -38,6 +41,9 @@
     </ClCompile>
     <ClCompile Include="SceneMainMenu.cpp">
       <Filter>Scene\20 - MainMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneInGame.cpp">
+      <Filter>Scene\30 - InGame</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -61,6 +67,9 @@
     </ClInclude>
     <ClInclude Include="SceneMainMenu.h">
       <Filter>Scene\20 - MainMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneInGame.h">
+      <Filter>Scene\30 - InGame</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -1,7 +1,7 @@
 #include "SceneMainMenu.h"
 #include "IncludeFiles.h"
 
-#include "SceneTitle.h"
+#include "SceneInGame.h"
 #include "WindowSize.h"
 
 SceneMainMenu::SceneMainMenu()
@@ -25,7 +25,7 @@ SCENE_INPUT(SceneMainMenu)
 	if (key->Push(SPACE))
 	{
 		// SPACEƒL[‚ª‰Ÿ‚³‚ê‚½‚Æ‚«‚Ìˆ—
-		manager->SaveNextScene(std::make_unique<SceneTitle>());
+		manager->SaveNextScene(std::make_unique<SceneInGame>());
 	}
 
 }
