@@ -30,5 +30,6 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp" />
   </ItemGroup>
 </Project>

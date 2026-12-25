@@ -56,5 +56,8 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp">
       <Filter>Core\Battle</Filter>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp">
+      <Filter>Core\Battle</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
