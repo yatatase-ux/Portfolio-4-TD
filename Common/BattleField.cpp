@@ -21,6 +21,28 @@ void BattleField::Update()
 	teams[TEAM_ENEMY].ApplyDamage(damageToEnemy);
 	teams[TEAM_PLAYER].ApplyDamage(damageToPlayer);
 
+	// ---- 勝敗の判定 ----
+	// 両チームのダメージを全部反映した後で判定するので、
+	// 同じ tick に両方の拠点が壊れたら、どちらの勝ちでもなく引き分けになる
+	const bool playerTowerDestroyed = teams[TEAM_PLAYER].GetTower().IsDestroyed();
+	const bool enemyTowerDestroyed = teams[TEAM_ENEMY].GetTower().IsDestroyed();
+
+	if (playerTowerDestroyed && enemyTowerDestroyed)
+	{
+		result = RESULT_DRAW;
+		return;
+	}
+	if (enemyTowerDestroyed)
+	{
+		result = RESULT_PLAYER_WIN;
+		return;
+	}
+	if (playerTowerDestroyed)
+	{
+		result = RESULT_ENEMY_WIN;
+		return;
+	}
+
 	// ---- 3段階目：生き残ったユニットが動く ----
 	teams[TEAM_PLAYER].Move(teams[TEAM_ENEMY]);
 	teams[TEAM_ENEMY].Move(teams[TEAM_PLAYER]);
@@ -28,5 +50,8 @@ void BattleField::Update()
 
 bool BattleField::Spawn(TeamId team, const UnitData& data)
 {
+	// 決着した後は出撃できない
+	if (result != RESULT_NONE) return false;
+
 	return teams[team].Spawn(data);
 }

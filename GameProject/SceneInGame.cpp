@@ -116,6 +116,25 @@ SCENE_DRAW(SceneInGame)
 	{
 		DrawLeftFormat(20.0f, 60.0f, GetColor(255, 255, 255), 20, "tick=%d  sec=%.2f  tick/sec=%.1f", tickCount, sec, tickCount / sec);
 	}
+
+	// ---- 勝敗の表示 ----
+// 「どちらがプレイヤーか」を知っているのは Scene なので、WIN / LOSE の言葉はここで決める
+	const unsigned int resultColor = GetColor(255, 220, 0);
+	switch (field.GetResult())
+	{
+	case RESULT_PLAYER_WIN:
+		DrawCenterString(WINDOW_W_HALF, WINDOW_H_HALF, "WIN", resultColor, 80);
+		break;
+	case RESULT_ENEMY_WIN:
+		DrawCenterString(WINDOW_W_HALF, WINDOW_H_HALF, "LOSE", resultColor, 80);
+		break;
+	case RESULT_DRAW:
+		DrawCenterString(WINDOW_W_HALF, WINDOW_H_HALF, "DRAW", resultColor, 80);
+		break;
+	default:
+		// まだ決着していないので、何も表示しない
+		break;
+	}
 }
 
 SCENE_EXIT(SceneInGame)

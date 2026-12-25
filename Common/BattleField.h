@@ -12,6 +12,15 @@ enum TeamId
 	TEAM_NUM			// チームの数（配列の大きさに使う）
 };
 
+// 戦闘の結果
+enum BattleResult
+{
+	RESULT_NONE,		// まだ決着していない
+	RESULT_PLAYER_WIN,	// プレイヤー側の勝ち（CPU 側の拠点を壊した）
+	RESULT_ENEMY_WIN,	// CPU 側の勝ち（プレイヤー側の拠点を壊された）
+	RESULT_DRAW,		// 引き分け（同じ tick に両方の拠点が壊れた）
+};
+
 constexpr float STAGE_LENGTH = 100.0f;	// ステージの長さ（メートル）。両拠点の中心の間の距離（仮）
 constexpr int TOWER_HP = 1000;	// 拠点の HP（仮）
 
@@ -25,6 +34,7 @@ constexpr int TOWER_HP = 1000;	// 拠点の HP（仮）
 class BattleField
 {
 	Team teams[TEAM_NUM];
+	BattleResult result = RESULT_NONE;	// 戦闘の結果。決着するまでは RESULT_NONE
 
 public:
 	BattleField();
@@ -38,4 +48,7 @@ public:
 
 	// 描画などで読むための関数（const なので中身は書き換えられない）
 	const Team& GetTeam(TeamId team) const { return teams[team]; }
+
+	// 戦闘の結果（決着していなければ RESULT_NONE）
+	BattleResult GetResult() const { return result; }
 };
