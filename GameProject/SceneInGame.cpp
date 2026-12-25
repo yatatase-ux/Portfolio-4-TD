@@ -20,6 +20,9 @@ SceneInGame::~SceneInGame()
 SCENE_ENTER(SceneInGame)
 {
 	// ---- 動作確認用：両チームに1体ずつ出撃させる ----
+	// ユニットの設計図を CSV から読み込む
+	// デバッグ実行のときの作業フォルダーは GameProject/ なので、1つ上の CSV フォルダーを見る
+	unitDataLoaded = unitDatabase.Load("../CSV/units.csv");
 
 	// プレイヤー側：速さ 10m/秒、射程 10m、HP 100、攻撃力 20、1.0秒に1回攻撃
 	UnitData playerUnit;
@@ -134,6 +137,22 @@ SCENE_DRAW(SceneInGame)
 	default:
 		// まだ決着していないので、何も表示しない
 		break;
+	}
+
+	// 確認用：CSV から読み込んだ内容を表示する
+	if (!unitDataLoaded)
+	{
+		DrawLeftFormat(20.0f, 100.0f, GetColor(255, 80, 80), 20, "CSV読み込み失敗：%s", unitDatabase.GetErrorMessage().c_str());
+	}
+	else
+	{
+		for (int i = 0; i < unitDatabase.GetCount(); ++i)
+		{
+			const UnitData& d = unitDatabase.Get(i);
+			DrawLeftFormat(20.0f, 100.0f + i * 24.0f, GetColor(255, 255, 255), 20,
+				"ID=%d %s HP=%d 攻撃=%d 間隔=%.2f 射程=%.1f 速度=%.1f",
+				d.id, d.name.c_str(), d.hp, d.attack, d.attackInterval, d.range, d.moveSpeed);
+		}
 	}
 }
 

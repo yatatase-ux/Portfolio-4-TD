@@ -25,6 +25,7 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Tower.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Unit.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitDataBase.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)BattleField.cpp" />
@@ -32,5 +33,6 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)UnitDataBase.cpp" />
   </ItemGroup>
 </Project>

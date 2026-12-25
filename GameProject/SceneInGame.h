@@ -1,6 +1,7 @@
 #pragma once
 #include "SceneBase.h"
 #include "BattleField.h"
+#include "UnitDatabase.h"
 
 class SceneInGame : public SceneBase
 {
@@ -9,6 +10,9 @@ class SceneInGame : public SceneBase
 
 	int tickCount = 0;		// 確認用：シーンに入ってから何 tick たったか
 	int enterTimeMs = 0;	// 確認用：シーンに入った時刻（ミリ秒）
+
+	UnitDatabase unitDatabase;	// ユニットの設計図の一覧（CSV から読み込む）
+	bool unitDataLoaded = false;	// 読み込みに成功したか
 
 public:
 	SceneInGame();

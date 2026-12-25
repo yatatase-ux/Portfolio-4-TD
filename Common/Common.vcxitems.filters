@@ -57,6 +57,9 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Tower.h">
       <Filter>Core\Battle</Filter>
     </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitDataBase.h">
+      <Filter>Core\Battle\Unit</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp">
@@ -73,6 +76,9 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp">
       <Filter>Core\Battle\Team</Filter>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)UnitDataBase.cpp">
+      <Filter>Core\Battle\Unit</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
