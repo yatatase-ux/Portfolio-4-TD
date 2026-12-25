@@ -4,6 +4,9 @@
 #include "SceneTitle.h"
 #include "WindowSize.h"
 
+#include "ScreenConvert.h"
+#include "FloatXY.h"
+
 SceneInGame::SceneInGame()
 {
 
@@ -16,7 +19,19 @@ SceneInGame::~SceneInGame()
 
 SCENE_ENTER(SceneInGame)
 {
-	// タイトルシーンに入ったときの処理
+	// ---- 動作確認用：両チームに1体ずつ出撃させる ----
+
+	// プレイヤー側：速さ 10m/秒、射程 10m
+	UnitData playerUnit;
+	playerUnit.moveSpeed = 10.0f;
+	playerUnit.range = 10.0f;
+	field.Spawn(TEAM_PLAYER, playerUnit);
+
+	// CPU 側：速さ 6m/秒、射程 3m
+	UnitData enemyUnit;
+	enemyUnit.moveSpeed = 6.0f;
+	enemyUnit.range = 3.0f;
+	field.Spawn(TEAM_ENEMY, enemyUnit);
 }
 
 SCENE_INPUT(SceneInGame)
@@ -32,13 +47,54 @@ SCENE_INPUT(SceneInGame)
 
 SCENE_UPDATE(SceneInGame)
 {
-	// タイトルシーンの更新処理
+	// 戦闘を 1tick 進める（1フレームに1回 = 1tick）
+	field.Update();
 }
 
 SCENE_DRAW(SceneInGame)
 {
-	// タイトルシーンの描画処理
 	DrawCenterString(100, 20, "InGame Scene", GetColor(255, 255, 255), 20);
+
+	// ---- 地面 ----
+	DrawLineAA(0.0f, GROUND_Y, (float)WINDOW_W, GROUND_Y, GetColor(200, 200, 200), 2.0f);
+
+	// ---- チームごとに、拠点とユニットを描く ----
+	for (int t = 0; t < TEAM_NUM; ++t)
+	{
+		const Team& team = field.GetTeam((TeamId)t);
+
+		// チームの色：プレイヤーは青、CPU は赤
+		const unsigned int color = (t == TEAM_PLAYER) ? GetColor(80, 160, 255) : GetColor(255, 80, 80);
+
+		// ---- 拠点（高さは見た目だけの仮の値：8m） ----
+		const Tower& tower = team.GetTower();
+		const float towerW = MeterToPixel(tower.halfWidth * 2.0f);
+		const float towerH = MeterToPixel(8.0f);
+		const float towerX = WorldToScreenX(tower.x, worldOriginScreenX);
+
+		// DrawCenterBox は中心を指定するので、足元が地面に来るように高さの半分だけ上げる
+		DrawCenterBox(FloatXY(towerX, GROUND_Y - towerH / 2.0f), FloatXY(towerW, towerH), color, false, 2.0f);
+
+		// ---- ユニット ----
+		for (int i = 0; i < MAX_UNIT; ++i)
+		{
+			const Unit& u = team.GetUnit(i);
+			if (!u.IsActive()) continue;
+
+			const float unitX = WorldToScreenX(u.GetX(), worldOriginScreenX);
+			const float unitW = MeterToPixel(u.GetHalfWidth() * 2.0f);
+			const float unitH = MeterToPixel(2.0f);	// 見た目だけの仮の高さ：2m
+
+			DrawCenterBox(FloatXY(unitX, GROUND_Y - unitH / 2.0f), FloatXY(unitW, unitH), color, true);
+
+			// 射程：中心から、歩く向きに射程の長さだけ黄色い線を引く
+			const float rangeEndX = WorldToScreenX(u.GetX() + u.GetRange() * team.GetDir(), worldOriginScreenX);
+			DrawLineAA(unitX, GROUND_Y - unitH, rangeEndX, GROUND_Y - unitH, GetColor(255, 255, 0), 2.0f);
+
+			// 位置の数値（止まった位置が射程ちょうどか確かめる用）
+			DrawCenterFormat(unitX, GROUND_Y + 20.0f + t * 20.0f, color, 16, "x=%.2f", u.GetX());
+		}
+	}
 }
 
 SCENE_EXIT(SceneInGame)
