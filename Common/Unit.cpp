@@ -8,6 +8,17 @@ void Unit::Init(const UnitData& data, float startX)
 	x = startX;
 	speedPerTick = data.moveSpeed / TICK_PER_SECOND;	// 秒あたり → tick あたり（ここで1回だけ変換）
 	range = data.range;
+
+	hp = data.hp;
+	maxHp = data.hp;
+	attack = data.attack;
+
+	// 攻撃間隔：秒 → tick に変換する（四捨五入）
+	// 0 tick だと毎 tick 攻撃し続けてしまうので、最低でも 1 tick にする
+	attackIntervalTicks = (std::max)(1, (int)(data.attackInterval * TICK_PER_SECOND + 0.5f));
+
+	// 出撃した直後は待ち時間なしで、すぐ攻撃できる状態にしておく
+	attackCooldown = 0;
 }
 
 void Unit::Update(float targetFrontX, int dir)

@@ -21,17 +21,25 @@ SCENE_ENTER(SceneInGame)
 {
 	// ---- 動作確認用：両チームに1体ずつ出撃させる ----
 
-	// プレイヤー側：速さ 10m/秒、射程 10m
+	// プレイヤー側：速さ 10m/秒、射程 10m、HP 100、攻撃力 20、1.0秒に1回攻撃
 	UnitData playerUnit;
 	playerUnit.moveSpeed = 10.0f;
 	playerUnit.range = 10.0f;
+	playerUnit.hp = 100;
+	playerUnit.attack = 20;
+	playerUnit.attackInterval = 1.0f;
 	field.Spawn(TEAM_PLAYER, playerUnit);
 
-	// CPU 側：速さ 6m/秒、射程 3m
+	// CPU 側：速さ 6m/秒、射程 3m、HP 150、攻撃力 15、1.5秒に1回攻撃
 	UnitData enemyUnit;
 	enemyUnit.moveSpeed = 6.0f;
 	enemyUnit.range = 3.0f;
+	enemyUnit.hp = 150;
+	enemyUnit.attack = 15;
+	enemyUnit.attackInterval = 1.5f;
 	field.Spawn(TEAM_ENEMY, enemyUnit);
+
+	enterTimeMs = GetNowCount();	// 今の時刻（ミリ秒）
 }
 
 SCENE_INPUT(SceneInGame)
@@ -49,6 +57,8 @@ SCENE_UPDATE(SceneInGame)
 {
 	// 戦闘を 1tick 進める（1フレームに1回 = 1tick）
 	field.Update();
+
+	++tickCount;
 }
 
 SCENE_DRAW(SceneInGame)
@@ -68,12 +78,14 @@ SCENE_DRAW(SceneInGame)
 
 		// ---- 拠点（高さは見た目だけの仮の値：8m） ----
 		const Tower& tower = team.GetTower();
-		const float towerW = MeterToPixel(tower.halfWidth * 2.0f);
+		const float towerW = MeterToPixel(tower.GetHalfWidth() * 2.0f);
 		const float towerH = MeterToPixel(8.0f);
-		const float towerX = WorldToScreenX(tower.x, worldOriginScreenX);
+		const float towerX = WorldToScreenX(tower.GetX(), worldOriginScreenX);
 
 		// DrawCenterBox は中心を指定するので、足元が地面に来るように高さの半分だけ上げる
 		DrawCenterBox(FloatXY(towerX, GROUND_Y - towerH / 2.0f), FloatXY(towerW, towerH), color, false, 2.0f);
+		// 拠点の HP
+		DrawCenterFormat(towerX, GROUND_Y - towerH - 20.0f, color, 16, "%d/%d", tower.GetHp(), tower.GetMaxHp());
 
 		// ---- ユニット ----
 		for (int i = 0; i < MAX_UNIT; ++i)
@@ -86,6 +98,8 @@ SCENE_DRAW(SceneInGame)
 			const float unitH = MeterToPixel(2.0f);	// 見た目だけの仮の高さ：2m
 
 			DrawCenterBox(FloatXY(unitX, GROUND_Y - unitH / 2.0f), FloatXY(unitW, unitH), color, true);
+			// ユニットの HP
+			DrawCenterFormat(unitX, GROUND_Y - unitH - 20.0f, color, 16, "%d", u.GetHp());
 
 			// 射程：中心から、歩く向きに射程の長さだけ黄色い線を引く
 			const float rangeEndX = WorldToScreenX(u.GetX() + u.GetRange() * team.GetDir(), worldOriginScreenX);
@@ -94,6 +108,13 @@ SCENE_DRAW(SceneInGame)
 			// 位置の数値（止まった位置が射程ちょうどか確かめる用）
 			DrawCenterFormat(unitX, GROUND_Y + 20.0f + t * 20.0f, color, 16, "x=%.2f", u.GetX());
 		}
+	}
+
+	// 確認用：tick 数と実際の経過秒数を並べて表示する。「tick/秒」が 60 前後なら正しい
+	const float sec = (GetNowCount() - enterTimeMs) / 1000.0f;
+	if (sec > 0.0f)
+	{
+		DrawLeftFormat(20.0f, 60.0f, GetColor(255, 255, 255), 20, "tick=%d  sec=%.2f  tick/sec=%.1f", tickCount, sec, tickCount / sec);
 	}
 }
 

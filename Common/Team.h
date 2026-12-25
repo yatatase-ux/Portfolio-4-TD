@@ -1,17 +1,9 @@
 #pragma once
 #include "Unit.h"
 #include "UnitData.h"
+#include  "Tower.h"
 
 constexpr int MAX_UNIT = 50;	// 1チームが同時に出せるユニットの最大数（仮）
-
-// ====================================================================
-// 拠点
-// ====================================================================
-struct Tower
-{
-	float x = 0.0f;			// ワールド座標（メートル）。拠点の中心
-	float halfWidth = 2.0f;	// 拠点の幅の半分（メートル）
-};
 
 // ====================================================================
 // チーム1つ分（プレイヤー側、または CPU 側）
@@ -29,7 +21,7 @@ class Team
 
 public:
 	// 拠点の位置と、歩く向きを決める。全ての枠を空きにする
-	void Init(float towerX, int direction);
+	void Init(float towerX, int towerHp, int direction);
 
 	// 空いている枠に、ユニットを1体出撃させる
 	// 戻り値：出撃できたら true、枠が満員なら false

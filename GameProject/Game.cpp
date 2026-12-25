@@ -2,6 +2,7 @@
 #include "DxLib.h"
 #include <ctime>
 #include "SceneTitle.h"
+#include "Tick.h"
 
 Game::Game()
 {
@@ -23,6 +24,18 @@ void Game::GameLoop()
 	//  初期化処理
 	// =======================================
 
+	// 1秒のマイクロ秒数（GetNowHiPerformanceCount はマイクロ秒で時刻を返す）
+	const LONGLONG MICRO_PER_SECOND = 1000000;
+
+	// 1フレームの長さ（マイクロ秒）。遅れの判定に使う
+	const LONGLONG FRAME_TIME = MICRO_PER_SECOND / TICK_PER_SECOND;
+
+	// 待ち時間の基準
+	// 1/60 秒は割り切れない（16666.66…マイクロ秒）ので、
+	// 「基準の時刻 ＋ フレーム数 × 1/60 秒」で毎回目標の時刻を計算して、誤差が積み重ならないようにする
+	LONGLONG baseTime = GetNowHiPerformanceCount();
+	LONGLONG frameCount = 0;
+
 	// ------------------------------
 	//  ゲームループ
 	// ------------------------------
@@ -38,25 +51,29 @@ void Game::GameLoop()
 		ClearDrawScreen();
 
 		// =======================================
-		//  入力処理
-		// =======================================
-
-		// =======================================
-		//  更新処理
+		//  更新・描画処理
 		// =======================================
 		SM->Update();
 
 		// =======================================
-		//  画面描画処理
+		//  次のフレームの時刻まで待つ
 		// =======================================
+		++frameCount;
+		const LONGLONG targetTime = baseTime + frameCount * MICRO_PER_SECOND / TICK_PER_SECOND;
 
-
-		// =======================================
-		//  音声再生処理
-		// =======================================
-
-		// リフレッシュレートが一定になるまで待つ処理
-		while (clock() < check_fps) {}
+		const LONGLONG now = GetNowHiPerformanceCount();
+		if (now > targetTime + FRAME_TIME)
+		{
+			// 処理が重くて1フレーム以上遅れた場合は、遅れを取り戻そうとせず、基準を今に置き直す
+			// （取り戻そうとすると、待ち時間なしで何フレームも連続で進んで早送りのようになるため）
+			baseTime = now;
+			frameCount = 0;
+		}
+		else
+		{
+			// 目標の時刻になるまで待つ
+			while (GetNowHiPerformanceCount() < targetTime) {}
+		}
 
 		// 裏画面の描画を表に反映
 		ScreenFlip();

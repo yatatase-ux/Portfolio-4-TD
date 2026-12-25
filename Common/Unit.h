@@ -18,6 +18,12 @@ class Unit
 	float range = 0.0f;			// 射程（メートル）
 	float halfWidth = 0.5f;		// 体の幅の半分（メートル）。1-A では全員同じ値で固定
 
+	int   hp = 0;					// 今の HP
+	int   maxHp = 0;				// 最大 HP
+	int   attack = 0;				// 攻撃力
+	int   attackIntervalTicks = 0;	// 攻撃間隔（tick）。出撃時に秒から変換済み
+	int   attackCooldown = 0;		// 次に攻撃できるまで、あと何 tick か（1-B ステップ3で使う）
+
 public:
 	// 出撃させる。設計図（data）の値をコピーして、startX の位置に置く
 	void Init(const UnitData& data, float startX);
@@ -35,4 +41,6 @@ public:
 	float GetX() const { return x; }
 	float GetRange() const { return range; }
 	float GetHalfWidth() const { return halfWidth; }
+	int   GetHp() const { return hp; }
+	int   GetMaxHp() const { return maxHp; }
 };

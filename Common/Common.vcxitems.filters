@@ -10,14 +10,20 @@
     <Filter Include="Core\Battle">
       <UniqueIdentifier>{c6989f9f-140b-431a-8ea9-ed8a33230ee4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Core\Battle\Unit">
+      <UniqueIdentifier>{99abaad9-a620-44d3-b74f-87cada18b736}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Battle\Battle">
+      <UniqueIdentifier>{2a42d807-6473-4380-8a4b-fd3deb9fba8d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\Battle\Team">
+      <UniqueIdentifier>{6f611316-0b81-44b1-b992-f1ee716e670d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\System">
+      <UniqueIdentifier>{b9a15dde-be9b-45f6-a2c1-e8cede52c8cc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)IntXY.h">
-      <Filter>Core</Filter>
-    </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)KeyAction.h">
       <Filter>Dx</Filter>
     </ClInclude>
@@ -27,19 +33,28 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h">
       <Filter>Dx</Filter>
     </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)BattleField.h">
-      <Filter>Core\Battle</Filter>
-    </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)Team.h">
-      <Filter>Core\Battle</Filter>
-    </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)Unit.h">
-      <Filter>Core\Battle</Filter>
+      <Filter>Core\Battle\Unit</Filter>
     </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h">
+      <Filter>Core\Battle\Unit</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)BattleField.h">
+      <Filter>Core\Battle\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Team.h">
+      <Filter>Core\Battle\Team</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h">
+      <Filter>Core\System</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)IntXY.h">
+      <Filter>Core\System</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h">
+      <Filter>Core\System</Filter>
+    </ClInclude>
+    <ClInclude Include="$(MSBuildThisFileDirectory)Tower.h">
       <Filter>Core\Battle</Filter>
     </ClInclude>
   </ItemGroup>
@@ -50,14 +65,14 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp">
       <Filter>Dx</Filter>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp">
+      <Filter>Core\Battle\Unit</Filter>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)BattleField.cpp">
-      <Filter>Core\Battle</Filter>
+      <Filter>Core\Battle\Battle</Filter>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp">
-      <Filter>Core\Battle</Filter>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp">
-      <Filter>Core\Battle</Filter>
+      <Filter>Core\Battle\Team</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

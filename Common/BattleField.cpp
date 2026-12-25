@@ -3,10 +3,10 @@
 BattleField::BattleField()
 {
 	// プレイヤー側：左端（x = 0）に拠点を置き、右へ歩く
-	teams[TEAM_PLAYER].Init(0.0f, +1);
+	teams[TEAM_PLAYER].Init(0.0f, TOWER_HP, +1);
 
 	// CPU 側：右端（x = ステージの長さ）に拠点を置き、左へ歩く
-	teams[TEAM_ENEMY].Init(STAGE_LENGTH, -1);
+	teams[TEAM_ENEMY].Init(STAGE_LENGTH, TOWER_HP, -1);
 }
 
 void BattleField::Update()

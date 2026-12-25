@@ -1,8 +1,8 @@
 #include "Team.h"
 
-void Team::Init(float towerX, int direction)
+void Team::Init(float towerX, int towerHp, int direction)
 {
-	tower.x = towerX;
+	tower.Init(towerX, towerHp);
 	dir = direction;
 
 	// 全ての枠を空きにする
@@ -20,7 +20,7 @@ bool Team::Spawn(const UnitData& data)
 		if (u.IsActive()) continue;
 
 		// 空いている枠を見つけたら、自分の拠点の位置から出撃させる
-		u.Init(data, tower.x);
+		u.Init(data, tower.GetFrontX(dir));
 		return true;
 	}
 
@@ -46,5 +46,5 @@ void Team::Update(const Team& enemy)
 float Team::GetTowerFrontX() const
 {
 	// 拠点の中心から、自分が歩く向きに「幅の半分」だけ進んだ位置が前の端
-	return tower.x + tower.halfWidth * dir;
+	return tower.GetFrontX(dir);
 }

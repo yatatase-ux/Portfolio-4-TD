@@ -22,6 +22,7 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Team.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)Tower.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Unit.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h" />
   </ItemGroup>
