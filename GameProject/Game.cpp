@@ -1,6 +1,5 @@
 #include "Game.h"
 #include "DxLib.h"
-#include <ctime>
 #include "SceneTitle.h"
 #include "Tick.h"
 
@@ -41,9 +40,6 @@ void Game::GameLoop()
 	// ------------------------------
 	while (ProcessMessage() == 0)
 	{
-		// リフレッシュレートを設定するための処理
-		clock_t check_fps = clock() + CLOCKS_PER_SEC / 60;
-
 		// マウスカーソル表示設定
 		SetMouseDispFlag(TRUE);
 

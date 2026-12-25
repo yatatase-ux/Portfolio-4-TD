@@ -30,16 +30,13 @@ bool Team::Spawn(const UnitData& data)
 
 void Team::Update(const Team& enemy)
 {
-	// 1-A では、目指す先は相手の拠点の前の端だけ
-	// （ユニット同士の戦闘は 1-B で追加する）
-	const float targetFrontX = enemy.GetTowerFrontX();
-
 	for (Unit& u : units)
 	{
 		if (!u.IsActive()) continue;
 
-		// 1体分の動きは Unit に任せる
-		u.Update(targetFrontX, dir);
+		// 前方で一番近い敵を目標にして、そこへ向かって動く
+		const Target target = FindTarget(u, enemy);
+		u.Update(target.frontX, dir);
 	}
 }
 
@@ -47,4 +44,39 @@ float Team::GetTowerFrontX() const
 {
 	// 拠点の中心から、自分が歩く向きに「幅の半分」だけ進んだ位置が前の端
 	return tower.GetFrontX(dir);
+}
+
+Target Team::FindTarget(const Unit& u, const Team& enemy) const
+{
+	// まずは相手の拠点を目標の候補にする（拠点は必ずあるので、何も見つからなければ拠点）
+	Target target;
+	target.isTower = true;
+	target.frontX = enemy.GetTowerFrontX();
+	float bestDistance = (target.frontX - u.GetX()) * dir;
+
+	// 相手のユニットの中から、拠点より近いものを探す
+	for (int i = 0; i < MAX_UNIT; ++i)
+	{
+		const Unit& e = enemy.GetUnit(i);
+		if (!e.IsActive()) continue;
+
+		// 自分より後ろにいる相手は対象にしない（中心の位置で判定する）
+		if ((e.GetX() - u.GetX()) * dir < 0.0f) continue;
+
+		// 相手の「こちらを向いている側の端」までの距離
+		// 相手は逆向きに歩いているので、相手自身の向き（enemy.GetDir()）で前の端を求める
+		const float frontX = e.GetFrontX(enemy.GetDir());
+		const float distance = (frontX - u.GetX()) * dir;
+
+		// 今までの候補より近ければ、目標を差し替える
+		if (distance < bestDistance)
+		{
+			bestDistance = distance;
+			target.isTower = false;
+			target.unitIndex = i;
+			target.frontX = frontX;
+		}
+	}
+
+	return target;
 }

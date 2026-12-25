@@ -6,6 +6,16 @@
 constexpr int MAX_UNIT = 50;	// 1チームが同時に出せるユニットの最大数（仮）
 
 // ====================================================================
+// 目標（移動と攻撃の相手）
+// ====================================================================
+struct Target
+{
+	bool  isTower = true;	// true：相手の拠点が目標、false：相手のユニットが目標
+	int   unitIndex = 0;	// 相手のユニットの枠番号（isTower が false のときだけ使う）
+	float frontX = 0.0f;	// 目標の「こちらを向いている側の端」のワールド座標
+};
+
+// ====================================================================
 // チーム1つ分（プレイヤー側、または CPU 側）
 //
 // ・拠点1つと、ユニットの枠（オブジェクトプール）を持つ
@@ -38,4 +48,8 @@ public:
 	int          GetDir() const { return dir; }
 	const Tower& GetTower() const { return tower; }
 	const Unit& GetUnit(int index) const { return units[index]; }
+
+private:
+	// ユニット u にとっての目標（前方で一番近い敵のユニットか、相手の拠点）を探す
+	Target FindTarget(const Unit& u, const Team& enemy) const;
 };

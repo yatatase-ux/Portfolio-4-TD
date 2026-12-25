@@ -36,6 +36,10 @@ public:
 	// 枠を空きに戻す（1-B で倒されたときに使う）
 	void Deactivate() { active = false; }
 
+	// 「相手を向いている側の端」のワールド座標
+	// dir：このユニットが歩く向き（+1：右へ、-1：左へ）
+	float GetFrontX(int dir) const { return x + halfWidth * dir; }
+
 	// ---- 読み取り用（const なので中身は書き換えない） ----
 	bool  IsActive() const { return active; }
 	float GetX() const { return x; }
