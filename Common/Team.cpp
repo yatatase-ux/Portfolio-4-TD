@@ -1,6 +1,4 @@
 #include "Team.h"
-#include "Tick.h"
-#include <algorithm>	// std::min, std::max
 
 void Team::Init(float towerX, int direction)
 {

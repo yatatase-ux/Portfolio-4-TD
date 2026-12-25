@@ -71,6 +71,9 @@
     <ClInclude Include="SceneInGame.h">
       <Filter>Scene\30 - InGame</Filter>
     </ClInclude>
+    <ClInclude Include="ScreenConvert.h">
+      <Filter>System</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitattributes">

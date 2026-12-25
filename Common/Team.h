@@ -22,7 +22,6 @@ struct Tower
 // ====================================================================
 class Team
 {
-	friend class Unit;
 
 	Unit  units[MAX_UNIT];	// ユニットの枠。active が false の枠は空き
 	Tower tower;			// 自分の拠点
