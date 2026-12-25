@@ -28,17 +28,22 @@ public:
 	// 出撃させる。設計図（data）の値をコピーして、startX の位置に置く
 	void Init(const UnitData& data, float startX);
 
+	// 攻撃の待ち時間を1tick 進め、攻撃できるかを判定する
+	// targetFrontX : 目標の「こちらを向いている側の端」のワールド座標
+	// dir　　　　　: 歩く向き（+1：右へ、-1：左へ）
+	// 戻り値       : この tick に攻撃するなら true（与えるダメージは GetAttack() で読む）
+	bool TryAttack(float targetFrontX, int dir);
+
+	// ダメージを受ける。HP が 0 以下になったら倒れる（枠が空きに戻る）
+	void TakeDamage(int damage);
+
 	// 1tick 分動く
 	// targetFrontX：目指す相手の前の端のワールド座標
 	// dir         ：歩く向き（+1：右へ、-1：左へ）
-	void Update(float targetFrontX, int dir);
+	void Move(float targetFrontX, int dir);
 
 	// 枠を空きに戻す（1-B で倒されたときに使う）
 	void Deactivate() { active = false; }
-
-	// 「相手を向いている側の端」のワールド座標
-	// dir：このユニットが歩く向き（+1：右へ、-1：左へ）
-	float GetFrontX(int dir) const { return x + halfWidth * dir; }
 
 	// ---- 読み取り用（const なので中身は書き換えない） ----
 	bool  IsActive() const { return active; }
@@ -47,4 +52,9 @@ public:
 	float GetHalfWidth() const { return halfWidth; }
 	int   GetHp() const { return hp; }
 	int   GetMaxHp() const { return maxHp; }
+	int   GetAttack() const { return attack; }
+
+	// 「相手を向いている側の端」のワールド座標
+	// dir：このユニットが歩く向き（+1：右へ、-1：左へ）
+	float GetFrontX(int dir) const { return x + halfWidth * dir; }
 };

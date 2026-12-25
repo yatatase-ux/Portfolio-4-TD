@@ -28,7 +28,44 @@ bool Team::Spawn(const UnitData& data)
 	return false;
 }
 
-void Team::Update(const Team& enemy)
+void Team::DecideAttacks(const Team& enemy, DamageList& outDamage)
+{
+	for (Unit& u : units)
+	{
+		if (!u.IsActive()) continue;
+
+		// 前方で一番近い敵を目標にして、攻撃できるかを判定する
+		const Target target = FindTarget(u, enemy);
+		if (!u.TryAttack(target.frontX, dir)) continue;
+
+		// 攻撃するなら、目標へのダメージを記録する（ここでは HP は減らさない）
+		if (target.isTower)
+		{
+			outDamage.toTower += u.GetAttack();
+		}
+		else
+		{
+			outDamage.toUnit[target.unitIndex] += u.GetAttack();
+		}
+	}
+}
+
+void Team::ApplyDamage(const DamageList& damage)
+{
+	// 拠点へのダメージ
+	tower.TakeDamage(damage.toTower);
+
+	// ユニットへのダメージ
+	for (int i = 0; i < MAX_UNIT; ++i)
+	{
+		if (!units[i].IsActive()) continue;
+		if (damage.toUnit[i] == 0) continue;
+
+		units[i].TakeDamage(damage.toUnit[i]);
+	}
+}
+
+void Team::Move(const Team& enemy)
 {
 	for (Unit& u : units)
 	{
@@ -36,7 +73,7 @@ void Team::Update(const Team& enemy)
 
 		// 前方で一番近い敵を目標にして、そこへ向かって動く
 		const Target target = FindTarget(u, enemy);
-		u.Update(target.frontX, dir);
+		u.Move(target.frontX, dir);
 	}
 }
 
