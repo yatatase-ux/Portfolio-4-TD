@@ -11,6 +11,9 @@ BattleField::BattleField()
 
 void BattleField::Update()
 {
+	// 決着がついていたら、もう何も進めない（ユニットはその場で止まる）
+	if (result != RESULT_NONE) return;
+
 	// ---- 1段階目：攻撃を決める（誰の HP もまだ減らさない） ----
 	DamageList damageToEnemy;	// プレイヤー側から CPU 側へのダメージ
 	DamageList damageToPlayer;	// CPU 側からプレイヤー側へのダメージ
