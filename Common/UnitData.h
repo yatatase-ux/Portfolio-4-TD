@@ -12,7 +12,7 @@
 // ====================================================================
 struct UnitData
 {
-	int         id = 0;					// 種類の番号（CSV の ID 列）。この番号で探す
+	int         id = -1;					// 種類の番号（CSV の ID 列）。この番号で探す
 	std::string name;					// 名前（Shift-JIS）
 	int         hp = 1;					// 最大 HP
 	int         attack = 0;				// 攻撃力（1回の攻撃で減らす HP）
