@@ -91,11 +91,17 @@ bool UnitDataBase::Load(const std::string& path)
 			return false;
 		}
 
+		// ID は 0 以上にする（-1 は「まだ値が入っていない」の意味で使うため）
+		if (data.id < 0)
+		{
+			errorMessage = std::to_string(lineNumber) + "行目：ID は 0 以上にしてください";
+			return false;
+		}
 		// 同じ ID がすでにあったら失敗にする
 		// （重複していると、Find がどちらを返すか分からなくなるため）
 		if (Find(data.id) != nullptr)
 		{
-			errorMessage = std::to_string(lineNumber) + "行目：ID は 0 以上にしてください";
+			errorMessage = std::to_string(lineNumber) + "行目：ID " + std::to_string(data.id) + " が重複しています";
 			return false;
 		}
 

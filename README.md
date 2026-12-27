@@ -22,7 +22,7 @@ Common（ゲームとツールの両方で使う）
     └─ KeyAction.h / Shape / Text
 
 4（ゲームだけで使う）
-├─ Battle     … DxLib を使わない、ゲーム専用の戦闘ロジック
+├─ Scene\30 - InGame\Battle     … DxLib を使わない、ゲーム専用の戦闘ロジック
 │   ├─ Field    … BattleField（戦場全体・勝敗）
 │   ├─ Team     … Team / Tower.h
 │   └─ Deploy   … 魂・出撃枠
@@ -39,11 +39,11 @@ Common（ゲームとツールの両方で使う）
 |---|---|
 | Common\Core | Common\Core、C++ 標準ライブラリ |
 | Common\Dx | Common\Core、DxLib |
-| 4\Battle | 4\Battle、Common\Core、C++ 標準ライブラリ |
+| 4\Scene\30 - InGame\Battle | 4\Scene\30 - InGame\Battle、Common\Core、C++ 標準ライブラリ |
 | 4\Scene / 4\System | すべて |
 
 ```
-Scene / System ──→ 4\Battle ──→ Common\Core
+Scene / System ──→ 4\Scene\30 - InGame\Battle ──→ Common\Core
       │                              ↑
       └──────────→ Common\Dx ────────┘
                        │
