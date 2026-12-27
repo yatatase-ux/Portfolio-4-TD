@@ -36,7 +36,7 @@ void Team::DecideAttacks(const Team& enemy, DamageList& outDamage)
 
 		// 前方で一番近い敵を目標にして、攻撃できるかを判定する
 		const Target target = FindTarget(u, enemy);
-		if (!u.TryAttack(target.frontX, dir)) continue;
+		if (!u.TryAttack(target.frontX, target.hittable, dir)) continue;
 
 		// 攻撃するなら、目標へのダメージを記録する（ここでは HP は減らさない）
 		if (target.isTower)
@@ -112,6 +112,7 @@ Target Team::FindTarget(const Unit& u, const Team& enemy) const
 			target.isTower = false;
 			target.unitIndex = i;
 			target.frontX = frontX;
+			target.hittable = !e.IsKnockedBack();	// ノックバック中なら、追いかけはするが攻撃はできない
 		}
 	}
 

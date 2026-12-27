@@ -97,7 +97,10 @@ SCENE_DRAW(SceneInGame)
 			const float unitW = MeterToPixel(u.GetHalfWidth() * 2.0f);
 			const float unitH = MeterToPixel(2.0f);	// 見た目だけの仮の高さ：2m
 
-			DrawCenterBox(FloatXY(unitX, GROUND_Y - unitH / 2.0f), FloatXY(unitW, unitH), color, true);
+			// ノックバック中は白で描く（確認用）
+			const unsigned int bodyColor = u.IsKnockedBack() ? GetColor(255, 255, 255) : color;
+			DrawCenterBox(FloatXY(unitX, GROUND_Y - unitH / 2.0f), FloatXY(unitW, unitH), bodyColor, true);
+
 			// ユニットの HP
 			DrawCenterFormat(unitX, GROUND_Y - unitH - 20.0f, color, 16, "%d", u.GetHp());
 

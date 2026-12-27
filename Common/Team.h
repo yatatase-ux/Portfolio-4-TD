@@ -13,6 +13,7 @@ struct Target
 	bool  isTower = true;	// true：相手の拠点が目標、false：相手のユニットが目標
 	int   unitIndex = 0;	// 相手のユニットの枠番号（isTower が false のときだけ使う）
 	float frontX = 0.0f;	// 目標の「こちらを向いている側の端」のワールド座標
+	bool  hittable = true;	// 単体攻撃を当てられるか（ノックバック中の相手なら false。拠点は常に true）
 };
 
 // ====================================================================
