@@ -19,30 +19,27 @@ SceneInGame::~SceneInGame()
 
 SCENE_ENTER(SceneInGame)
 {
-	// ---- 動作確認用：両チームに1体ずつ出撃させる ----
+	enterTimeMs = GetNowCount();	// 今の時刻（ミリ秒）
+
 	// ユニットの設計図を CSV から読み込む
 	// デバッグ実行のときの作業フォルダーは GameProject/ なので、1つ上の CSV フォルダーを見る
 	unitDataLoaded = unitDatabase.Load("../CSV/units.csv");
 
-	// プレイヤー側：速さ 10m/秒、射程 10m、HP 100、攻撃力 20、1.0秒に1回攻撃
-	UnitData playerUnit;
-	playerUnit.moveSpeed = 10.0f;
-	playerUnit.range = 10.0f;
-	playerUnit.hp = 100;
-	playerUnit.attack = 20;
-	playerUnit.attackInterval = 1.0f;
-	field.Spawn(TEAM_PLAYER, playerUnit);
+	// 読み込めなかったら出撃させない（失敗した理由は Draw で表示している）
+	if (!unitDataLoaded) return;
 
-	// CPU 側：速さ 6m/秒、射程 3m、HP 150、攻撃力 15、1.5秒に1回攻撃
-	UnitData enemyUnit;
-	enemyUnit.moveSpeed = 6.0f;
-	enemyUnit.range = 3.0f;
-	enemyUnit.hp = 150;
-	enemyUnit.attack = 15;
-	enemyUnit.attackInterval = 1.5f;
-	field.Spawn(TEAM_ENEMY, enemyUnit);
+	// ---- 動作確認用：CSV の ID 1 をプレイヤー側、ID 2 を CPU 側に出撃させる ----
+	const UnitData* playerUnit = unitDatabase.Find(1);
+	if (playerUnit != nullptr)
+	{
+		field.Spawn(TEAM_PLAYER, *playerUnit);
+	}
 
-	enterTimeMs = GetNowCount();	// 今の時刻（ミリ秒）
+	const UnitData* enemyUnit = unitDatabase.Find(2);
+	if (enemyUnit != nullptr)
+	{
+		field.Spawn(TEAM_ENEMY, *enemyUnit);
+	}
 }
 
 SCENE_INPUT(SceneInGame)

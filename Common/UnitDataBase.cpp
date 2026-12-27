@@ -1,4 +1,4 @@
-#include "UnitDatabase.h"
+#include "UnitDataBase.h"
 #include <fstream>	// std::ifstream（ファイルを読む）
 #include <sstream>	// std::stringstream（文字列を区切る）
 
@@ -36,7 +36,7 @@ namespace
 	}
 }
 
-bool UnitDatabase::Load(const std::string& path)
+bool UnitDataBase::Load(const std::string& path)
 {
 	list.clear();
 	errorMessage.clear();
@@ -91,8 +91,27 @@ bool UnitDatabase::Load(const std::string& path)
 			return false;
 		}
 
+		// 同じ ID がすでにあったら失敗にする
+		// （重複していると、Find がどちらを返すか分からなくなるため）
+		if (Find(data.id) != nullptr)
+		{
+			errorMessage = std::to_string(lineNumber) + "行目：ID " + std::to_string(data.id) + " が重複しています";
+			return false;
+		}
+
 		list.push_back(data);
 	}
 
 	return true;
+}
+
+const UnitData* UnitDataBase::Find(int id) const
+{
+	// 先頭から順に、id が一致するものを探す
+	// 設計図の数は多くても数十～数百なので、順番に探すだけで十分速い
+	for (const UnitData& data : list)
+	{
+		if (data.id == id) return &data;
+	}
+	return nullptr;
 }
