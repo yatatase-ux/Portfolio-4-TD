@@ -20,6 +20,9 @@ public:
 	// 戻り値：成功したら true。失敗したら false（理由は GetErrorMessage() で読む）
 	bool Load(const std::string& path);
 
+	// id で設計図を探す
+	// 戻り値：見つかったらその設計図を指すポインタ、見つからなければ nullptr
+	// （ポインタが使えるのは、次に Load するまで。Load すると中身が作り直されるため）
 	const UnitData* Find(int id) const;
 
 	// ---- 読み取り用 ----
