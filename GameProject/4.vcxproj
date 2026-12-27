@@ -137,14 +137,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BattleField.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="SceneInGame.cpp" />
     <ClCompile Include="SceneMainMenu.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SceneTitle.cpp" />
+    <ClCompile Include="Team.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BattleField.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="IncludeFiles.h" />
     <ClInclude Include="SceneBase.h" />
@@ -153,6 +156,8 @@
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SceneTitle.h" />
     <ClInclude Include="ScreenConvert.h" />
+    <ClInclude Include="Team.h" />
+    <ClInclude Include="Tower.h" />
     <ClInclude Include="WindowSize.h" />
   </ItemGroup>
   <ItemGroup>

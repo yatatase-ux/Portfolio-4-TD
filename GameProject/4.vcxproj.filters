@@ -25,6 +25,9 @@
     <Filter Include="Scene\30 - InGame">
       <UniqueIdentifier>{ccaae399-4a41-464c-83c5-46083d0152ab}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Battle">
+      <UniqueIdentifier>{77e3ff51-026a-4e46-ad21-e09a4a8a047c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SceneManager.cpp">
@@ -44,6 +47,12 @@
     </ClCompile>
     <ClCompile Include="SceneInGame.cpp">
       <Filter>Scene\30 - InGame</Filter>
+    </ClCompile>
+    <ClCompile Include="BattleField.cpp">
+      <Filter>Battle</Filter>
+    </ClCompile>
+    <ClCompile Include="Team.cpp">
+      <Filter>Battle</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -73,6 +82,15 @@
     </ClInclude>
     <ClInclude Include="ScreenConvert.h">
       <Filter>System</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleField.h">
+      <Filter>Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="Team.h">
+      <Filter>Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="Tower.h">
+      <Filter>Battle</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

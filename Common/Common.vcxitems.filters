@@ -39,12 +39,6 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h">
       <Filter>Core\Battle\Unit</Filter>
     </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)BattleField.h">
-      <Filter>Core\Battle\Battle</Filter>
-    </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)Team.h">
-      <Filter>Core\Battle\Team</Filter>
-    </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h">
       <Filter>Core\System</Filter>
     </ClInclude>
@@ -53,9 +47,6 @@
     </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h">
       <Filter>Core\System</Filter>
-    </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)Tower.h">
-      <Filter>Core\Battle</Filter>
     </ClInclude>
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitDataBase.h">
       <Filter>Core\Battle\Unit</Filter>
@@ -70,12 +61,6 @@
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp">
       <Filter>Core\Battle\Unit</Filter>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)BattleField.cpp">
-      <Filter>Core\Battle\Battle</Filter>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)Team.cpp">
-      <Filter>Core\Battle\Team</Filter>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)UnitDataBase.cpp">
       <Filter>Core\Battle\Unit</Filter>
