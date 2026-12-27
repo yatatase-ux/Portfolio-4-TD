@@ -32,13 +32,13 @@ SCENE_ENTER(SceneInGame)
 	const UnitData* playerUnit = unitDatabase.Find(1);
 	if (playerUnit != nullptr)
 	{
-		field.Spawn(TEAM_PLAYER, *playerUnit);
+		stage.Spawn(TEAM_PLAYER, *playerUnit);
 	}
 
 	const UnitData* enemyUnit = unitDatabase.Find(2);
 	if (enemyUnit != nullptr)
 	{
-		field.Spawn(TEAM_ENEMY, *enemyUnit);
+		stage.Spawn(TEAM_ENEMY, *enemyUnit);
 	}
 }
 
@@ -56,13 +56,16 @@ SCENE_INPUT(SceneInGame)
 SCENE_UPDATE(SceneInGame)
 {
 	// 戦闘を 1tick 進める（1フレームに1回 = 1tick）
-	field.Update();
+	stage.Update();
 
 	++tickCount;
 }
 
 SCENE_DRAW(SceneInGame)
 {
+	// 戦場の状態を読む（const の参照なので、描画の中から戦場を書き換えることはできない）
+	const BattleField& field = stage.GetField();
+
 	DrawCenterString(100, 20, "InGame Scene", GetColor(255, 255, 255), 20);
 
 	// ---- 地面 ----
@@ -154,6 +157,10 @@ SCENE_DRAW(SceneInGame)
 				d.id, d.name.c_str(), d.hp, d.attack, d.attackInterval, d.range, d.moveSpeed);
 		}
 	}
+
+	// ---- 魂 ----
+	const SoulWallet& wallet = stage.GetWallet();
+	DrawLeftFormat((float)WINDOW_W - 300.0f, 20.0f, GetColor(200, 160, 255), 24, "魂 %d / %d", wallet.GetSouls(), wallet.GetMaxSouls());
 }
 
 SCENE_EXIT(SceneInGame)

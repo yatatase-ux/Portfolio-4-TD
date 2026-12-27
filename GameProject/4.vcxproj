@@ -144,6 +144,7 @@
     <ClCompile Include="SceneMainMenu.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SceneTitle.cpp" />
+    <ClCompile Include="Stage.cpp" />
     <ClCompile Include="Team.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -156,6 +157,8 @@
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SceneTitle.h" />
     <ClInclude Include="ScreenConvert.h" />
+    <ClInclude Include="SoulWallet.h" />
+    <ClInclude Include="Stage.h" />
     <ClInclude Include="Team.h" />
     <ClInclude Include="Tower.h" />
     <ClInclude Include="WindowSize.h" />
