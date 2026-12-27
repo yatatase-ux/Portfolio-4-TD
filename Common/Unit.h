@@ -16,13 +16,13 @@ class Unit
 	float x = 0.0f;				// ワールド座標（メートル）。キャラの中心
 	float speedPerTick = 0.0f;	// 1tick に進む距離（メートル）。出撃時に「秒あたり」から変換済み
 	float range = 0.0f;			// 射程（メートル）
-	float halfWidth = 0.5f;		// 体の幅の半分（メートル）。1-A では全員同じ値で固定
+	float halfWidth = 0.5f;		// 体の幅の半分（メートル）
 
 	int   hp = 0;					// 今の HP
 	int   maxHp = 0;				// 最大 HP
 	int   attack = 0;				// 攻撃力
 	int   attackIntervalTicks = 0;	// 攻撃間隔（tick）。出撃時に秒から変換済み
-	int   attackCooldown = 0;		// 次に攻撃できるまで、あと何 tick か（1-B ステップ3で使う）
+	int   attackCooldown = 0;		// 次に攻撃できるまで、あと何 tick か
 
 	float homeX = 0.0f;			// 出撃した位置（＝自分の拠点の前の端）。ノックバックでこれより後ろには下がらない
 	bool  knockbackDone = false;	// もうノックバックしたか（1体につき1回だけ）
