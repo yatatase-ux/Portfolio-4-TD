@@ -45,7 +45,9 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitCost.h">
       <Filter>Core\Unit</Filter>
     </ClInclude>
-    <ClInclude Include="$(MSBuildThisFileDirectory)MouseAction.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)MouseAction.h">
+      <Filter>Dx</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp">

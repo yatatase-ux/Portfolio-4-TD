@@ -2,6 +2,12 @@
 #include "DxLib.h"
 #include "IntXY.h"
 
+enum MouseType
+{
+	LEFT,
+	RIGHT
+};
+
 // ====================================================================
 // ƒ}ƒEƒX“ü—Í
 //
