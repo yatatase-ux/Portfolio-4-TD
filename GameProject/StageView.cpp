@@ -7,6 +7,17 @@
 #include "WindowSize.h"
 #include "Tick.h"
 
+#include <cmath>	// std::abs
+
+namespace
+{
+	// ---- 出撃枠の並べ方（描画とクリックの判定の両方で使う） ----
+	constexpr float SLOT_W = 200.0f;			// 枠の幅（ピクセル）
+	constexpr float SLOT_H = 100.0f;			// 枠の高さ（ピクセル）
+	constexpr float SLOT_SPACING = 220.0f;		// 隣の枠との、中心どうしの間隔（ピクセル）
+	constexpr float SLOT_BOTTOM_MARGIN = 80.0f;	// 画面の下の端から、枠の中心までの距離（ピクセル）
+}
+
 void StageView::Draw(const Stage& stage) const
 {
 	const BattleField& field = stage.GetField();
@@ -83,29 +94,26 @@ void StageView::DrawSlots(const Stage& stage) const
 	for (int i = 0; i < DEPLOY_SLOT_NUM; ++i)
 	{
 		const DeploySlot& slot = stage.GetSlot(i);
-
-		// 6つの枠を、画面の下に中央そろえで並べる
-		const float slotX = WINDOW_W_HALF + (i - (DEPLOY_SLOT_NUM - 1) / 2.0f) * 220.0f;
-		const float slotY = (float)WINDOW_H - 80.0f;
+		const FloatXY center = GetSlotCenter(i);
 
 		// 出撃できる枠は白、できない枠は灰色
 		const unsigned int slotColor = stage.CanDeploy(i) ? GetColor(255, 255, 255) : GetColor(100, 100, 100);
-		DrawCenterBox(FloatXY(slotX, slotY), FloatXY(200.0f, 100.0f), slotColor, false, 2.0f);
+		DrawCenterBox(center, FloatXY(SLOT_W, SLOT_H), slotColor, false, 2.0f);
 
 		// 編成されていない枠
 		if (!slot.HasUnit())
 		{
-			DrawCenterFormat(slotX, slotY, slotColor, 20, "%d: ---", i + 1);
+			DrawCenterFormat(center.x, center.y, slotColor, 20, "%d: ---", i + 1);
 			continue;
 		}
 
-		DrawCenterFormat(slotX, slotY - 25.0f, slotColor, 20, "%d: %s", i + 1, slot.GetData().name.c_str());
-		DrawCenterFormat(slotX, slotY, slotColor, 20, "魂 %d", slot.GetCost());
+		DrawCenterFormat(center.x, center.y - 25.0f, slotColor, 20, "%d: %s", i + 1, slot.GetData().name.c_str());
+		DrawCenterFormat(center.x, center.y, slotColor, 20, "魂 %d", slot.GetCost());
 
 		// 待ち時間中なら、残りの秒数を出す（表示するときだけ秒に直す）
 		if (slot.GetRemainingTicks() > 0)
 		{
-			DrawCenterFormat(slotX, slotY + 25.0f, slotColor, 20, "あと %.1f秒", slot.GetRemainingTicks() / (float)TICK_PER_SECOND);
+			DrawCenterFormat(center.x, center.y + 25.0f, slotColor, 20, "あと %.1f秒", slot.GetRemainingTicks() / (float)TICK_PER_SECOND);
 		}
 	}
 }
@@ -129,4 +137,26 @@ void StageView::DrawResult(BattleResult result) const
 		// まだ決着していないので、何も表示しない
 		break;
 	}
+}
+
+FloatXY StageView::GetSlotCenter(int index) const
+{
+	// 6つの枠を、画面の下に中央そろえで並べる
+	const float x = WINDOW_W_HALF + (index - (DEPLOY_SLOT_NUM - 1) / 2.0f) * SLOT_SPACING;
+	const float y = (float)WINDOW_H - SLOT_BOTTOM_MARGIN;
+	return FloatXY(x, y);
+}
+
+int StageView::FindSlotAt(IntXY screenPos) const
+{
+	for (int i = 0; i < DEPLOY_SLOT_NUM; ++i)
+	{
+		const FloatXY center = GetSlotCenter(i);
+
+		// 中心からの距離が、横も縦も「大きさの半分」以内なら、枠の中
+		const bool insideX = std::abs(screenPos.x - center.x) <= SLOT_W / 2.0f;
+		const bool insideY = std::abs(screenPos.y - center.y) <= SLOT_H / 2.0f;
+		if (insideX && insideY) return i;
+	}
+	return -1;
 }

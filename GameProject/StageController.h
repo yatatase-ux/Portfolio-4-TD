@@ -1,8 +1,9 @@
 #pragma once
 
 // 前方宣言：ここでは「そういう名前のクラスがある」ことだけ伝える
-// 参照（&）で受け取るだけなら、クラスの中身を知らなくてもいいので、ヘッダーで include しなくて済む
 class KeyAction;
+class MouseAction;
+class StageView;
 class Stage;
 
 // ====================================================================
@@ -14,6 +15,8 @@ class Stage;
 class StageController
 {
 public:
+
 	// 1フレーム分の入力を読んで、Stage に命令する
-	void Input(KeyAction& key, Stage& stage);
+	// view：クリックした場所に何があるかを聞くために使う（読むだけ）
+	void Input(KeyAction& key, const MouseAction& mouse, const StageView& view, Stage& stage);
 };

@@ -21,8 +21,10 @@ SCENE_ENTER(SceneTitle)
 
 SCENE_INPUT(SceneTitle)
 {
+	const bool checked = (key->Push(SPACE) || mouse->IsLeftPushed());
+
 	// タイトルシーンでの入力処理
-	if (key->Push(SPACE))
+	if (checked)
 	{
 		// SPACEキーが押されたときの処理
 		manager->SaveNextScene(std::make_unique<SceneMainMenu>());

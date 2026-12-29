@@ -1,6 +1,7 @@
 #pragma once
 #include <memory>
 #include "KeyAction.h"
+#include "MouseAction.h"
 
 class SceneBase;
 
@@ -9,7 +10,9 @@ class  SceneManager
 	std::unique_ptr<SceneBase> currentScene;
 	std::unique_ptr<SceneBase> nextScene;
 	bool isRunning;
+
 	KeyAction key;
+	MouseAction mouse;
 
 public:
 

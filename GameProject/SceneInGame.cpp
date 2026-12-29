@@ -47,16 +47,18 @@ SCENE_ENTER(SceneInGame)
 SCENE_INPUT(SceneInGame)
 {
 	// 戦闘中の操作（出撃など）は Controller に任せる
-	controller.Input(*key, stage);
+	controller.Input(*key, *mouse, view, stage);
 
 	// SPACE の Push は、条件に関係なく毎フレーム呼ぶ
 	// （「決着していたら」の後ろに書くと、決着するまで Push が呼ばれず、
 	//   押しっぱなしかどうかの記録が古いままになるため）
 	const bool spacePushed = key->Push(SPACE);
+	const bool mouseLeftPushed = mouse->IsLeftPushed();
 
 	// 決着した後に SPACE を押したら、次のシーンへ（今はタイトル。リザルト画面ができたらそちらへ）
 	// CSV の読み込みに失敗したときも、SPACE で戻れるようにしておく
-	if (spacePushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded || DEVELOP_MODE))
+	if ( ( spacePushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded || DEVELOP_MODE ) ) ||
+		 mouseLeftPushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded ))
 	{
 		manager->SaveNextScene(std::make_unique<SceneTitle>());
 	}

@@ -14,8 +14,10 @@ void SceneManager::SaveNextScene(std::unique_ptr<SceneBase> newState)
 
 void SceneManager::Update()
 {
+	// マウスの状態は、このフレームの最初に1回だけ読む
+	mouse.Update();
 
-	currentScene->Input(this, &key);
+	currentScene->Input(this, &key, &mouse);
 	currentScene->Update(this);
 	currentScene->Draw();
 

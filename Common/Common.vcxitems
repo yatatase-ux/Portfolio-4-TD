@@ -17,6 +17,7 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)FloatXY.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)IntXY.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)KeyAction.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)MouseAction.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Shape.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h" />
