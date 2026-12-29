@@ -21,7 +21,7 @@ SCENE_ENTER(SceneTitle)
 
 SCENE_INPUT(SceneTitle)
 {
-	const bool checked = (key->Push(SPACE) || mouse->IsLeftPushed());
+	const bool checked = (key->Push(SPACE) || mouse->Push(MOUSE_LEFT));
 
 	// タイトルシーンでの入力処理
 	if (checked)

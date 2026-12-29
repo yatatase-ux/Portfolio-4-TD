@@ -17,7 +17,7 @@ void StageController::Input(KeyAction& key, const MouseAction& mouse, const Stag
 	}
 
 	// ---- 左クリックした枠から出撃する ----
-	if (mouse.IsLeftPushed())
+	if (mouse.Push(MOUSE_LEFT))
 	{
 		// どの枠の上でクリックしたかは、枠を描いている View に聞く
 		const int slot = view.FindSlotAt(mouse.GetPos());

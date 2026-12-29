@@ -53,12 +53,13 @@ SCENE_INPUT(SceneInGame)
 	// （「決着していたら」の後ろに書くと、決着するまで Push が呼ばれず、
 	//   押しっぱなしかどうかの記録が古いままになるため）
 	const bool spacePushed = key->Push(SPACE);
-	const bool mouseLeftPushed = mouse->IsLeftPushed();
+	const bool mouseLeftPushed = mouse->Push(MOUSE_LEFT);
+	// 戦闘が終わった（または CSV が読めず、戦闘ができない）
+	const bool battleOver = (stage.GetResult() != RESULT_NONE || !unitDataLoaded);
 
-	// 決着した後に SPACE を押したら、次のシーンへ（今はタイトル。リザルト画面ができたらそちらへ）
-	// CSV の読み込みに失敗したときも、SPACE で戻れるようにしておく
-	if ( ( spacePushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded || DEVELOP_MODE ) ) ||
-		 mouseLeftPushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded ))
+	// SPACE：戦闘が終わったら次へ。開発中モードなら戦闘中でも戻れる
+	// 左クリック：戦闘が終わったら次へ（戦闘中のクリックは出撃に使うので、戻らない）
+	if ((spacePushed && (battleOver || DEVELOP_MODE)) || (mouseLeftPushed && battleOver))
 	{
 		manager->SaveNextScene(std::make_unique<SceneTitle>());
 	}
