@@ -38,7 +38,7 @@ SCENE_ENTER(SceneInGame)
 	}
 
 	const UnitData* unit3 = unitDatabase.Find(3);
-	if (unit1 != nullptr)
+	if (unit3 != nullptr)
 	{
 		stage.SetSlot(2, *unit3);
 	}
@@ -56,7 +56,7 @@ SCENE_INPUT(SceneInGame)
 
 	// 決着した後に SPACE を押したら、次のシーンへ（今はタイトル。リザルト画面ができたらそちらへ）
 	// CSV の読み込みに失敗したときも、SPACE で戻れるようにしておく
-	if (spacePushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded || DEBELOP_MODE))
+	if (spacePushed && (stage.GetResult() != RESULT_NONE || !unitDataLoaded || DEVELOP_MODE))
 	{
 		manager->SaveNextScene(std::make_unique<SceneTitle>());
 	}
