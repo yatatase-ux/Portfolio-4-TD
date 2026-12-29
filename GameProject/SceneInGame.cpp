@@ -92,7 +92,11 @@ SCENE_DRAW(SceneInGame)
 		DrawLeftFormat(20.0f, 100.0f, GetColor(255, 80, 80), 20, "CSV読み込み失敗：%s", unitDatabase.GetErrorMessage().c_str());
 	}
 
-	DrawFormatString(20, 20, GetColor(255, 255, 0), "TotalGameTime : %d秒", nowGameTime / TICK_PER_SECOND);
+	// 確認用：経過時間（Debug ビルドのときだけ表示）
+	if (DEVELOP_MODE)
+	{
+		DrawFormatString(20, 20, GetColor(255, 255, 0), "TotalGameTime : %d秒", nowGameTime / TICK_PER_SECOND);
+	}
 }
 
 SCENE_EXIT(SceneInGame)
