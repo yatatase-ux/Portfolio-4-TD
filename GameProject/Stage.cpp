@@ -23,15 +23,18 @@ void Stage::Update()
 		{
 			slot.Update();
 		}
+
+		// CPU 側の出撃（時間になったら出す）
+		enemySpawner.Update(field);
 	}
 
 	// 戦闘を 1tick 進める
 	field.Update();
 }
 
-bool Stage::Spawn(TeamId team, const UnitData& data)
+void Stage::AddEnemySpawn(const UnitData& data, float firstSeconds, float intervalSeconds)
 {
-	return field.Spawn(team, data);
+	enemySpawner.Add(data, firstSeconds, intervalSeconds);
 }
 
 void Stage::SetSlot(int index, const UnitData& data)

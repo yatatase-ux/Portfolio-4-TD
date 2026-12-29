@@ -138,6 +138,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BattleField.cpp" />
+    <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="SceneInGame.cpp" />
@@ -153,6 +154,7 @@
     <ClInclude Include="BattleField.h" />
     <ClInclude Include="DebugFlag.h" />
     <ClInclude Include="DeploySlot.h" />
+    <ClInclude Include="EnemySpawner.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="IncludeFiles.h" />
     <ClInclude Include="SceneBase.h" />

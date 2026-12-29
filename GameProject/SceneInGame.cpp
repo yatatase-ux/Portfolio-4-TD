@@ -27,20 +27,29 @@ SCENE_ENTER(SceneInGame)
 	{
 		stage.SetSlot(0, *unit1);
 	}
-
 	const UnitData* unit2 = unitDatabase.Find(2);
 	if (unit2 != nullptr)
 	{
 		stage.SetSlot(1, *unit2);
-
-		// CPU 側にも ID 2 を1体出す（ステップ4で、一定の間隔で出てくるようにする）
-		stage.Spawn(TEAM_ENEMY, *unit2);
 	}
-
 	const UnitData* unit3 = unitDatabase.Find(3);
 	if (unit3 != nullptr)
 	{
 		stage.SetSlot(2, *unit3);
+	}
+
+	// ---- 動作確認用：CPU 側の出撃予定 ----
+	// テスト赤：開始 2秒後から、8秒おき
+	if (unit2 != nullptr)
+	{
+		stage.AddEnemySpawn(*unit2, 2.0f, 8.0f);
+	}
+
+	// サンドバッグ君：開始 15秒後から、15秒おき
+	const UnitData* sandbag = unitDatabase.Find(0);
+	if (sandbag != nullptr)
+	{
+		stage.AddEnemySpawn(*sandbag, 15.0f, 15.0f);
 	}
 }
 

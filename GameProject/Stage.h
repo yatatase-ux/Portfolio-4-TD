@@ -3,6 +3,7 @@
 #include "SoulWallet.h"
 #include "UnitData.h"
 #include "DeploySlot.h"
+#include "EnemySpawner.h"
 
 constexpr int DEPLOY_SLOT_NUM = 6;	// 出撃枠の数
 
@@ -19,6 +20,7 @@ class Stage
 	BattleField field;	// 戦場（両チームのユニットと拠点、勝敗）
 	SoulWallet  wallet;	// プレイヤーの魂の財布（CPU 側は魂を使わずに出撃するので持たない）
 	DeploySlot slots[DEPLOY_SLOT_NUM];	// プレイヤーの出撃枠
+	EnemySpawner enemySpawner;	// CPU 側の出撃
 
 public:
 	Stage();
@@ -26,9 +28,9 @@ public:
 	// 1tick 進める
 	void Update();
 
-	// 仮：指定したチームに、魂を使わずに出撃させる（動作確認用）
-	// ステップ4で、CPU の出撃の仕組みに置き換える
-	bool Spawn(TeamId team, const UnitData& data);
+	// CPU 側の出撃予定を登録する（今は動作確認用に Scene から呼ぶ。後でステージのデータから登録する）
+	// firstSeconds：戦闘開始から最初に出るまで（秒）、intervalSeconds：2体目からの間隔（秒。0 なら1回だけ）
+	void AddEnemySpawn(const UnitData& data, float firstSeconds, float intervalSeconds);
 
 	// 出撃枠にキャラを編成する（今は動作確認用に Scene から呼ぶ。Phase 2 で編成画面から決める）
 	void SetSlot(int index, const UnitData& data);
