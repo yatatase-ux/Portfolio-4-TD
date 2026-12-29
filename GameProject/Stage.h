@@ -27,7 +27,7 @@ public:
 	void Update();
 
 	// 仮：指定したチームに、魂を使わずに出撃させる（動作確認用）
-	// ステップ2で「枠を選んで、魂を使って出撃」に置き換える
+	// ステップ4で、CPU の出撃の仕組みに置き換える
 	bool Spawn(TeamId team, const UnitData& data);
 
 	// 出撃枠にキャラを編成する（今は動作確認用に Scene から呼ぶ。Phase 2 で編成画面から決める）
@@ -45,4 +45,6 @@ public:
 	// ---- 描画などで読むための関数 ----
 	const BattleField& GetField() const { return field; }
 	const SoulWallet& GetWallet() const { return wallet; }
+	// 戦闘の結果（決着していなければ RESULT_NONE）
+	BattleResult GetResult() const { return field.GetResult(); }
 };

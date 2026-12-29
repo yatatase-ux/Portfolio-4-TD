@@ -28,6 +28,9 @@
     <Filter Include="Scene\30 - InGame\Battle">
       <UniqueIdentifier>{77e3ff51-026a-4e46-ad21-e09a4a8a047c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scene\30 - InGame\Battle\Stage">
+      <UniqueIdentifier>{b65de6ba-32e6-4531-8917-78852cfe4672}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SceneManager.cpp">
@@ -55,7 +58,13 @@
       <Filter>Scene\30 - InGame\Battle</Filter>
     </ClCompile>
     <ClCompile Include="Stage.cpp">
-      <Filter>Scene\30 - InGame\Battle</Filter>
+      <Filter>Scene\30 - InGame\Battle\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="StageView.cpp">
+      <Filter>Scene\30 - InGame\Battle\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="StageController.cpp">
+      <Filter>Scene\30 - InGame\Battle\Stage</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -95,14 +104,20 @@
     <ClInclude Include="Tower.h">
       <Filter>Scene\30 - InGame\Battle</Filter>
     </ClInclude>
-    <ClInclude Include="Stage.h">
-      <Filter>Scene\30 - InGame\Battle</Filter>
-    </ClInclude>
     <ClInclude Include="SoulWallet.h">
       <Filter>Scene\30 - InGame\Battle</Filter>
     </ClInclude>
     <ClInclude Include="DeploySlot.h">
       <Filter>Scene\30 - InGame\Battle</Filter>
+    </ClInclude>
+    <ClInclude Include="Stage.h">
+      <Filter>Scene\30 - InGame\Battle\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="StageView.h">
+      <Filter>Scene\30 - InGame\Battle\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="StageController.h">
+      <Filter>Scene\30 - InGame\Battle\Stage</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
