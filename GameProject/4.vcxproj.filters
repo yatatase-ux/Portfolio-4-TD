@@ -119,6 +119,9 @@
     <ClInclude Include="StageController.h">
       <Filter>Scene\30 - InGame\Battle\Stage</Filter>
     </ClInclude>
+    <ClInclude Include="DebugFlag.h">
+      <Filter>System</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitattributes">
