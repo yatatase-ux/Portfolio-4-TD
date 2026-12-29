@@ -78,6 +78,8 @@ SCENE_UPDATE(SceneInGame)
 {
 	// 戦闘を 1tick 進める（1フレームに1回 = 1tick）
 	stage.Update();
+
+	nowGameTime++;
 }
 
 SCENE_DRAW(SceneInGame)
@@ -89,6 +91,8 @@ SCENE_DRAW(SceneInGame)
 	{
 		DrawLeftFormat(20.0f, 100.0f, GetColor(255, 80, 80), 20, "CSV読み込み失敗：%s", unitDatabase.GetErrorMessage().c_str());
 	}
+
+	DrawFormatString(20, 20, GetColor(255, 255, 0), "TotalGameTime : %d秒", nowGameTime / TICK_PER_SECOND);
 }
 
 SCENE_EXIT(SceneInGame)

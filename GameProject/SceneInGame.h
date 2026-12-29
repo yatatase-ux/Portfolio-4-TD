@@ -14,6 +14,8 @@ class SceneInGame : public SceneBase
 	UnitDataBase unitDatabase;		// ユニットの設計図の一覧（CSV から読み込む）
 	bool unitDataLoaded = false;	// 読み込みに成功したか
 
+	int nowGameTime = 0;
+
 public:
 	SceneInGame();
 	~SceneInGame();
