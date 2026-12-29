@@ -6,6 +6,7 @@
 
 #include "ScreenConvert.h"
 #include "FloatXY.h"
+#include "Tick.h"
 
 SceneInGame::SceneInGame()
 {
@@ -28,17 +29,20 @@ SCENE_ENTER(SceneInGame)
 	// 読み込めなかったら出撃させない（失敗した理由は Draw で表示している）
 	if (!unitDataLoaded) return;
 
-	// ---- 動作確認用：CSV の ID 1 をプレイヤー側、ID 2 を CPU 側に出撃させる ----
-	const UnitData* playerUnit = unitDatabase.Find(1);
-	if (playerUnit != nullptr)
+	// ---- 動作確認用：枠1 に ID 1、枠2 に ID 2 を編成する ----
+	const UnitData* unit1 = unitDatabase.Find(1);
+	if (unit1 != nullptr)
 	{
-		stage.Spawn(TEAM_PLAYER, *playerUnit);
+		stage.SetSlot(0, *unit1);
 	}
 
-	const UnitData* enemyUnit = unitDatabase.Find(2);
-	if (enemyUnit != nullptr)
+	const UnitData* unit2 = unitDatabase.Find(2);
+	if (unit2 != nullptr)
 	{
-		stage.Spawn(TEAM_ENEMY, *enemyUnit);
+		stage.SetSlot(1, *unit2);
+
+		// CPU 側にも ID 2 を1体出す（ステップ4で、一定の間隔で出てくるようにする）
+		stage.Spawn(TEAM_ENEMY, *unit2);
 	}
 }
 
@@ -49,6 +53,16 @@ SCENE_INPUT(SceneInGame)
 	{
 		// SPACEキーが押されたときの処理
 		manager->SaveNextScene(std::make_unique<SceneTitle>());
+	}
+
+	// 1～6 キーで、その番号の枠から出撃する
+	// （出撃できない状態なら Deploy の中で何もせず false が返るので、ここでは確かめない）
+	for (int i = 0; i < DEPLOY_SLOT_NUM; ++i)
+	{
+		if (key->Push(SLOT_1 + i))
+		{
+			stage.Deploy(i);
+		}
 	}
 
 }
@@ -161,6 +175,36 @@ SCENE_DRAW(SceneInGame)
 	// ---- 魂 ----
 	const SoulWallet& wallet = stage.GetWallet();
 	DrawLeftFormat((float)WINDOW_W - 300.0f, 20.0f, GetColor(200, 160, 255), 24, "魂 %d / %d", wallet.GetSouls(), wallet.GetMaxSouls());
+
+	// ---- 出撃枠 ----
+	for (int i = 0; i < DEPLOY_SLOT_NUM; ++i)
+	{
+		const DeploySlot& slot = stage.GetSlot(i);
+
+		// 6つの枠を、画面の下に中央そろえで並べる
+		const float slotX = WINDOW_W_HALF + (i - (DEPLOY_SLOT_NUM - 1) / 2.0f) * 220.0f;
+		const float slotY = (float)WINDOW_H - 80.0f;
+
+		// 出撃できる枠は白、できない枠は灰色
+		const unsigned int slotColor = stage.CanDeploy(i) ? GetColor(255, 255, 255) : GetColor(100, 100, 100);
+		DrawCenterBox(FloatXY(slotX, slotY), FloatXY(200.0f, 100.0f), slotColor, false, 2.0f);
+
+		// 編成されていない枠
+		if (!slot.HasUnit())
+		{
+			DrawCenterFormat(slotX, slotY, slotColor, 20, "%d: ---", i + 1);
+			continue;
+		}
+
+		DrawCenterFormat(slotX, slotY - 25.0f, slotColor, 20, "%d: %s", i + 1, slot.GetData().name.c_str());
+		DrawCenterFormat(slotX, slotY, slotColor, 20, "魂 %d", slot.GetCost());
+
+		// 待ち時間中なら、残りの秒数を出す（表示するときだけ秒に直す）
+		if (slot.GetRemainingTicks() > 0)
+		{
+			DrawCenterFormat(slotX, slotY + 25.0f, slotColor, 20, "あと %.1f秒", slot.GetRemainingTicks() / (float)TICK_PER_SECOND);
+		}
+	}
 }
 
 SCENE_EXIT(SceneInGame)

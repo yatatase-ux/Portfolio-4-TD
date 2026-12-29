@@ -101,6 +101,9 @@
     <ClInclude Include="SoulWallet.h">
       <Filter>Scene\30 - InGame\Battle</Filter>
     </ClInclude>
+    <ClInclude Include="DeploySlot.h">
+      <Filter>Scene\30 - InGame\Battle</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitattributes">

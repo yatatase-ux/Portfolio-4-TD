@@ -149,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BattleField.h" />
+    <ClInclude Include="DeploySlot.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="IncludeFiles.h" />
     <ClInclude Include="SceneBase.h" />

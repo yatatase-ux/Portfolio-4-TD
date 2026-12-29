@@ -46,11 +46,14 @@ public:
 		if (souls > maxSouls) souls = maxSouls;
 	}
 
-	// 魂を使う（ステップ2の出撃で使う）
+	// 魂が足りるか（減らさずに確かめるだけ）
+	bool CanSpend(int cost) const { return souls >= cost; }
+
+	// 魂を使う
 	// 戻り値：足りていれば減らして true、足りなければ何もせず false
 	bool TrySpend(int cost)
 	{
-		if (souls < cost) return false;
+		if (!CanSpend(cost)) return false;
 		souls -= cost;
 		return true;
 	}

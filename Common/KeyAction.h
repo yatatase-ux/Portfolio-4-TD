@@ -7,6 +7,15 @@
 enum {
 	SPACE,
 
+	// 出撃枠 1?6
+	// 「SLOT_1 + i」で i 番目の枠を表すので、この6つは必ず続けて並べる	
+	SLOT_1,
+	SLOT_2,
+	SLOT_3,
+	SLOT_4,
+	SLOT_5,
+	SLOT_6,
+
 	USE_KEY_MAX
 };
 
@@ -20,6 +29,12 @@ protected:
 	int key_type[USE_KEY_MAX][KEYS_PER_ACTION] =
 	{
 		{ KEY_INPUT_SPACE,  -1 },					// SPACE
+		{ KEY_INPUT_1, KEY_INPUT_NUMPAD1 },			// SLOT_1
+		{ KEY_INPUT_2, KEY_INPUT_NUMPAD2 },			// SLOT_2
+		{ KEY_INPUT_3, KEY_INPUT_NUMPAD3 },			// SLOT_3
+		{ KEY_INPUT_4, KEY_INPUT_NUMPAD4 },			// SLOT_4
+		{ KEY_INPUT_5, KEY_INPUT_NUMPAD5 },			// SLOT_5
+		{ KEY_INPUT_6, KEY_INPUT_NUMPAD6 },			// SLOT_6
 	};
 
 
