@@ -1,15 +1,11 @@
 #include "Stage.h"
-#include "Tick.h"
+#include "UnitCost.h"
 
 namespace
 {
 	constexpr int SOUL_START = 0;			// 戦闘開始時の魂（仮）
 	constexpr int SOUL_MAX = 1000;			// 魂の上限（仮）
 	constexpr int SOUL_PER_SECOND = 30;		// 1秒に増える魂（仮）
-
-	// ---- 出撃枠（仮）。ステップ3で、ステータスから計算する式に置き換える ----
-	constexpr int TEMP_COST = 100;								// 出撃コスト
-	constexpr int TEMP_COOLDOWN_TICKS = 3 * TICK_PER_SECOND;	// 再出撃までの待ち時間（3秒）
 }
 
 Stage::Stage()
@@ -42,7 +38,10 @@ void Stage::SetSlot(int index, const UnitData& data)
 {
 	if (index < 0 || index >= DEPLOY_SLOT_NUM) return;
 
-	slots[index].Set(data, TEMP_COST, TEMP_COOLDOWN_TICKS);
+	// コストと待ち時間は、編成するときにステータスから1回だけ計算しておく
+	// （戦闘中はステータスが変わらないので、出撃のたびに計算し直す必要はない）
+	const int cost = CalcDeployCost(data);
+	slots[index].Set(data, cost, CalcCooldownTicks(cost));
 }
 
 bool Stage::CanDeploy(int index) const

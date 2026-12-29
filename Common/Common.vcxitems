@@ -21,6 +21,7 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)Text.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Tick.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)Unit.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)UnitCost.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitData.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)UnitDataBase.h" />
   </ItemGroup>
@@ -28,6 +29,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Shape.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Text.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Unit.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)UnitCost.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)UnitDataBase.cpp" />
   </ItemGroup>
 </Project>
